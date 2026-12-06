@@ -64,16 +64,12 @@ const BotonModelos = ({ className = '' }) => (
   <a href="#modelos" className={`${BOTON} ${BOTON_PRINCIPAL} ${className}`}>Ver modelos</a>
 )
 
-// Isotipo: sobre con la tarjeta asomando y sello de cera, en línea fina.
+// Isotipo: sobre en línea fina.
 const Logo = ({ className = '' }) => (
-  <svg viewBox="0 0 64 56" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M14 30V8.5A2.5 2.5 0 0 1 16.5 6h31A2.5 2.5 0 0 1 50 8.5V30" />
-    <path d="M24 13.5h16M27.5 18h9" strokeWidth="1.2" />
-    <rect x="6" y="22" width="52" height="30" rx="3" fill="#fdfaf7" />
-    <path d="M6.8 23 32 40l25.2-17" />
-    <path d="M7 51 26 36.5M57 51 38 36.5" strokeWidth="1.2" />
-    <circle cx="32" cy="40" r="4.6" fill="currentColor" stroke="none" />
-    <circle cx="32" cy="40" r="2.4" stroke="#fdfaf7" strokeWidth="0.9" />
+  <svg viewBox="0 0 64 44" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="6" y="6" width="52" height="32" rx="3" />
+    <path d="M6.8 7.2 32 26 57.2 7.2" />
+    <path d="M7 37 26 21.5M57 37 38 21.5" strokeWidth="1.2" />
   </svg>
 )
 
@@ -84,11 +80,11 @@ function Encabezado() {
     <header className="sticky top-0 z-30 bg-[#fdfaf7]/95 backdrop-blur border-t-4 border-t-[#b0745f] border-b border-b-[#2f2925]/10 shadow-[0_6px_24px_-18px_rgba(47,41,37,0.5)]">
       <div className="max-w-6xl mx-auto px-6 py-3 md:py-4 grid grid-cols-[auto_1fr_auto] items-center gap-6">
         <a href="/" aria-label="Invitaciones Digitales" className="text-[#b0745f]">
-          <Logo className="w-12 md:w-[68px]" />
+          <Logo className="w-12 md:w-[72px]" />
         </a>
         <nav className="hidden md:flex justify-center gap-9">
           {MENU.map(([href, texto]) => (
-            <a key={href} href={href} className="text-[0.72rem] font-normal uppercase tracking-[0.22em] text-[#2f2925]/75 hover:text-[#b0745f] transition-colors">
+            <a key={href} href={href} className="text-[0.72rem] font-medium uppercase tracking-[0.2em] text-[#2f2925]/90 hover:text-[#b0745f] transition-colors">
               {texto}
             </a>
           ))}

@@ -2,6 +2,7 @@ import React from 'react'
 import Popup from 'reactjs-popup'
 import useCuentaRegresiva from '../../comun/useCuentaRegresiva'
 import Carrusel from '../../comun/Carrusel'
+import { linkWhatsApp } from '../../comun/contacto'
 
 const icono = (cfg, nombre) => `/comun/iconos/${cfg.iconos || 'dorado'}/${nombre}.gif`
 const esBoda = (cfg) => cfg.tipo === 'boda'
@@ -200,7 +201,7 @@ export function Pie() {
   return (
     <footer className="text-center bg-footer py-6 px-6 w-full">
       <a
-        href="https://wa.me/541123481322/?text=Hola,+quiero+consultar+por+una+invitacion+digital+personalizada"
+        href={linkWhatsApp()}
         className="font-pop text-white text-xs"
       >
         ® Invitaciones digitales Web - <span className="font-bold">click aquí</span> si querés tu propia invitación personalizada

@@ -2,10 +2,12 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import './index.css'
 import Clasico from './modelos/clasico/Clasico.jsx'
+import Moderno from './modelos/moderno/Moderno.jsx'
+import Sobre from './modelos/sobre/Sobre.jsx'
 import TarjetaCompartir from './comun/TarjetaCompartir.jsx'
 
 // Cada modelo es un layout distinto que recibe el mismo invitacion.json.
-const MODELOS = { clasico: { Pagina: Clasico } }
+const MODELOS = { clasico: { Pagina: Clasico }, moderno: { Pagina: Moderno }, sobre: { Pagina: Sobre } }
 
 const cfg = JSON.parse(document.getElementById('config').textContent)
 

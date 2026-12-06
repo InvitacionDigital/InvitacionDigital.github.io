@@ -1,0 +1,65 @@
+{
+  "tipo": "boda",
+  "nombres": [
+    "Sofi",
+    "Martín"
+  ],
+  "fecha": "2027-03-20T19:00:00-03:00",
+  "frase": {
+    "texto": "Los esperamos para compartir este día tan especial para nosotros."
+  },
+  "ceremonia": {
+    "lugar": "Parroquia Nuestra Señora",
+    "direccion": "Av. Siempre Viva 742",
+    "hora": "19:00",
+    "mapa": "https://maps.google.com/?q=Obelisco+Buenos+Aires"
+  },
+  "fiesta": {
+    "lugar": "Salón Los Álamos",
+    "direccion": "Camino Real 1234",
+    "desde": "21:00",
+    "hasta": "05:00",
+    "mapa": "https://maps.google.com/?q=Obelisco+Buenos+Aires"
+  },
+  "dressCode": {
+    "estilo": "Elegante"
+  },
+  "canciones": "https://forms.gle/ejemplo",
+  "confirmacion": {
+    "link": "https://forms.gle/ejemplo",
+    "hasta": "1 de marzo"
+  },
+  "regalo": {
+    "datos": [
+      [
+        "Titular",
+        "Sofía Ejemplo"
+      ],
+      [
+        "Alias",
+        "sofi.martin.boda"
+      ],
+      [
+        "CBU",
+        "0000000000000000000000"
+      ]
+    ]
+  },
+  "modelo": "sobre",
+  "colores": {
+    "primario": "#7a5c4f",
+    "claro": "#e8d9cc",
+    "detalle": "#a8834f",
+    "pie": "#4a372f"
+  },
+  "portada": {
+    "tipo": "foto",
+    "foto": "portada.jpg"
+  },
+  "fotos": [
+    "foto1.jpg",
+    "foto2.jpg",
+    "foto3.jpg",
+    "foto4.jpg"
+  ]
+}

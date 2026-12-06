@@ -1,12 +1,27 @@
 # Invitaciones Digitales
 
 Todas las invitaciones en un solo sitio: cada carpeta de `invitaciones/` se publica en
-`https://invitaciondigital.github.io/<carpeta>/`. La raíz (`index.html`) es la landing.
+`https://invitaciondigital.github.io/<carpeta>/`. La raíz es la landing de venta (`src/landing/Landing.jsx`).
+
+## Modelos y demos
+
+| Modelo | `"modelo"` | Demo boda | Demo XV |
+|---|---|---|---|
+| Clásico: tarjetas con detalles dorados y GIFs (diseño de NeriYFran) | `clasico` | [/boda-clasica/](https://invitaciondigital.github.io/boda-clasica/) | [/xv-clasico/](https://invitaciondigital.github.io/xv-clasico/) |
+| Moderno: foto a pantalla completa, itinerario y collage | `moderno` | [/boda-moderna/](https://invitaciondigital.github.io/boda-moderna/) | [/xv-moderno/](https://invitaciondigital.github.io/xv-moderno/) |
+| Sobre: se abre con sello de cera, estilo papelería | `sobre` | [/boda-sobre/](https://invitaciondigital.github.io/boda-sobre/) | [/xv-sobre/](https://invitaciondigital.github.io/xv-sobre/) |
+
+Las demos tienen datos inventados y fotos libres de [Unsplash](https://unsplash.com/license).
+En el modelo Sobre, `/<slug>/#abierto` muestra la invitación sin el sobre.
+
+La landing muestra las demos dentro de celulares. Los precios se cargan en `PRECIOS`, al
+principio de `src/landing/Landing.jsx` (vacío = la sección no aparece). El número de WhatsApp
+está en `src/comun/contacto.js`.
 
 ## Cómo hacer una invitación nueva
 
 1. Crear `invitaciones/<nombre>/` (minúsculas, números y guiones; es lo que va en el link, p. ej. `sofiymartin`).
-2. Poner ahí las fotos, la música y el `invitacion.json` (copiar uno de `demo-boda` o `demo-xv` y editarlo).
+2. Poner ahí las fotos, la música y el `invitacion.json` (copiar el de la demo del modelo elegido y editarlo).
 3. Probar: `npm run dev` y abrir `http://localhost:5173/<nombre>/`. Si falta algo, la página dice qué.
 4. Hacer push a `main`: la Action arma el sitio y lo publica en un par de minutos.
 
@@ -28,26 +43,26 @@ como opcionales no aparecen si no están en el JSON.
 
 | Campo | Obligatorio | Ejemplo / descripción |
 |---|---|---|
-| `modelo` | no | `"clasico"` (por ahora el único; es el diseño de NeriYFran) |
+| `modelo` | no | `"clasico"` (por defecto), `"moderno"` o `"sobre"` |
 | `tipo` | sí | `"boda"`, `"xv"` o `"cumple"`. Cambia los textos de la portada y las secciones |
 | `nombres` | sí | `["Sofi", "Martín"]` para boda; `["Cata"]` para xv/cumple |
 | `fecha` | sí | `"2027-03-20T19:00:00-03:00"`. Se usa en la portada y la cuenta regresiva |
 | `colores.primario` | sí | Color principal (textos, botones, franjas) |
 | `colores.oscuro` / `claro` / `detalle` / `pie` | no | Si faltan se derivan del primario. `detalle` = esquinas de las tarjetas y nombres en boda |
-| `iconos` | no | `"dorado"` (por defecto) o `"base"`: set de GIFs de `public/comun/iconos/` |
+| `iconos` | no | Solo Clásico: `"dorado"` (por defecto) o `"base"`, set de GIFs de `public/comun/iconos/` |
 | `portada.tipo` | sí | `"diseno"` (imagen vertical tipo Pinterest) o `"foto"` (foto del cliente) |
-| `portada.fondo` / `portada.foto` | sí | El archivo según el tipo. Ideal 9:16 (p. ej. 1080x1920) |
+| `portada.fondo` / `portada.foto` | sí | El archivo según el tipo. Ideal vertical 9:16 (p. ej. 1080x1920). Moderno y Sobre lucen mejor con `"foto"` |
 | `portada.encabezado` | no | Boda: texto en arco, por defecto `"¡Nos casamos!"` |
 | `portada.subtitulo` / `portada.numero` | no | XV/cumple: `"Mis 15 años"` y `"XV"` por defecto; para un cumple, p. ej. `"Mis 30"` y `"30"` |
 | `portada.marco` | no | `true` dibuja el rectángulo dorado de NeriYFran |
 | `portada.colorTexto` / `colorFecha` | no | Para ajustar contraste sobre el fondo |
-| `musica` | no | `"cancion.mp3"`. Si está, aparece el cartel "¿Ingresar con música?" |
+| `musica` | no | `"cancion.mp3"`. Clásico pregunta "¿Ingresar con música?"; Moderno muestra un botón flotante; Sobre la arranca al abrir el sobre |
 | `frase` | no | `{ "texto": "...", "aclaracion": "texto chico opcional" }` |
 | `marcoContador` | no | Imagen alrededor de la cuenta regresiva (por defecto, el hexágono con hojas) |
 | `ceremonia` | no | `{ "lugar", "direccion", "hora": "19:00", "mapa": "link de Google Maps" }` |
 | `fiesta` | sí | `{ "lugar", "direccion", "desde", "hasta", "mapa" }` (`desde`/`hasta` o `hora`) |
-| `fotos` | no | `["foto1.jpg", "foto2.jpg", ...]`: la 1.ª después de la fiesta, la 2.ª después del dress code, el resto antes del regalo |
-| `galeria` | no | Fotos del carrusel "¡Que sea inolvidable!" |
+| `fotos` | no | `["foto1.jpg", ...]`. Clásico: la 1.ª después de la fiesta, la 2.ª después del dress code, el resto antes del regalo. Moderno: collage. Sobre: polaroids |
+| `galeria` | no | Clásico: carrusel "¡Que sea inolvidable!". En los otros modelos se suman a `fotos` |
 | `dressCode` | no | `{ "estilo": "Elegante", "nota": "Evitar el color verde" }` |
 | `canciones` | no | Link al formulario de canciones |
 | `confirmacion` | no | `{ "link": "...", "hasta": "1 de marzo", "texto": "opcional" }` |
@@ -57,8 +72,11 @@ como opcionales no aparecen si no están en el JSON.
 
 ## Cómo está armado
 
-- `src/modelos/<modelo>/`: cada modelo es un layout que recibe el JSON. `main.jsx` los registra.
-- `src/comun/`: piezas compartidas (música, cuenta regresiva, carrusel, tarjeta para compartir).
+- `src/modelos/<modelo>/`: cada modelo es un layout que recibe el JSON. `main.jsx` los registra
+  (y `plugin/invitaciones.js` valida el nombre).
+- `src/comun/`: piezas compartidas (música, cuenta regresiva, textos por defecto, íconos, tarjeta para compartir).
+- `src/landing/`: la landing de venta.
 - `plugin/invitaciones.js`: valida cada JSON y arma `/<slug>/index.html` con sus meta tags (en `dev` y en el build).
-- `scripts/og.mjs`: después del build, saca con Chrome una captura de la portada (`/<slug>/#og`) para `og.jpg`.
+- `scripts/og.mjs`: después del build, saca con Chrome las imágenes para compartir: `/<slug>/#og` → `og.jpg`
+  y la portada de la landing → `og-landing.jpg`.
 - `public/comun/`: íconos, marcos e imágenes compartidas por todas las invitaciones (se publican una sola vez).

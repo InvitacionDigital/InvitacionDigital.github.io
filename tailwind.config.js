@@ -1,3 +1,5 @@
+const conAlfa = (variable) => `color-mix(in srgb, var(${variable}) calc(<alpha-value> * 100%), transparent)`
+
 /** @type {import('tailwindcss').Config} */
 // Los colores salen de variables CSS que main.jsx define a partir de "colores" del invitacion.json.
 export default {
@@ -14,13 +16,17 @@ export default {
         sans: ['Montserrat', 'sans-serif'],
         pop: ['Poppins', 'sans-serif'],
         play: ['Playfair Display', 'serif'],
+        corm: ['Cormorant Garamond', 'serif'],
+        vibes: ['Great Vibes', 'cursive'],
+        jost: ['Jost', 'sans-serif'],
       },
+      // <alpha-value> permite usar opacidades (text-primary/70) con colores que vienen de variables CSS.
       colors: {
-        primary: 'var(--c-primario)',
-        'dark-primary': 'var(--c-oscuro)',
-        secondary: 'var(--c-claro)',
-        golden: 'var(--c-detalle)',
-        footer: 'var(--c-pie)',
+        primary: conAlfa('--c-primario'),
+        'dark-primary': conAlfa('--c-oscuro'),
+        secondary: conAlfa('--c-claro'),
+        golden: conAlfa('--c-detalle'),
+        footer: conAlfa('--c-pie'),
       },
     },
   },

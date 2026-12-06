@@ -5,8 +5,9 @@ export function fechaCorta(iso) {
   return `${d}.${m}.${a}`
 }
 
-// "2026-02-21T20:00:00-03:00" → "sábado 21 de febrero"
-export function fechaLarga(iso) {
+// "2026-02-21T20:00:00-03:00" → "sábado, 21 de febrero" (con conAnio: "... de 2026")
+export function fechaLarga(iso, conAnio = false) {
   const [a, m, d] = iso.slice(0, 10).split('-').map(Number)
-  return new Date(a, m - 1, d).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })
+  const opciones = { weekday: 'long', day: 'numeric', month: 'long', ...(conAnio && { year: 'numeric' }) }
+  return new Date(a, m - 1, d).toLocaleDateString('es-AR', opciones)
 }

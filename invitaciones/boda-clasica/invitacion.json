@@ -1,7 +1,10 @@
 {
   "modelo": "clasico",
   "tipo": "boda",
-  "nombres": ["Sofi", "Martín"],
+  "nombres": [
+    "Sofi",
+    "Martín"
+  ],
   "fecha": "2027-03-20T19:00:00-03:00",
   "colores": {
     "primario": "#878d77",
@@ -34,19 +37,40 @@
     "hasta": "∞",
     "mapa": "https://maps.google.com/?q=Obelisco+Buenos+Aires"
   },
-  "dressCode": { "estilo": "Elegante" },
+  "dressCode": {
+    "estilo": "Elegante"
+  },
   "canciones": "https://forms.gle/ejemplo",
-  "confirmacion": { "link": "https://forms.gle/ejemplo", "hasta": "1 de marzo" },
+  "confirmacion": {
+    "link": "https://forms.gle/ejemplo",
+    "hasta": "1 de marzo"
+  },
   "regalo": {
     "datos": [
-      ["Titular", "Sofía Ejemplo"],
-      ["Banco", "Banco Ejemplo"],
-      ["CBU", "0000000000000000000000"],
-      ["Alias", "sofi.martin.boda"]
+      [
+        "Titular",
+        "Sofía Ejemplo"
+      ],
+      [
+        "Banco",
+        "Banco Ejemplo"
+      ],
+      [
+        "CBU",
+        "0000000000000000000000"
+      ],
+      [
+        "Alias",
+        "sofi.martin.boda"
+      ]
     ],
     "nota": "También va a haber un cofre en el salón para dejar un sobre."
   },
   "compartir": {
     "descripcion": "Entrá para ver la invitación y confirmar asistencia"
-  }
+  },
+  "fotos": [
+    "foto1.jpg",
+    "foto2.jpg"
+  ]
 }

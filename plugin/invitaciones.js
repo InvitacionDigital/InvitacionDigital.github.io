@@ -52,6 +52,7 @@ export function validar(slug, cfg) {
   const errores = []
   const falta = (campo) => errores.push(`falta "${campo}"`)
   if (!SLUG_VALIDO.test(slug)) errores.push('el nombre de la carpeta solo puede tener minúsculas, números y guiones')
+  if (cfg.modelo && !['clasico', 'moderno', 'sobre'].includes(cfg.modelo)) errores.push('"modelo" debe ser "clasico", "moderno" o "sobre"')
   if (!['boda', 'xv', 'cumple'].includes(cfg.tipo)) errores.push('"tipo" debe ser "boda", "xv" o "cumple"')
   if (!Array.isArray(cfg.nombres) || cfg.nombres.length === 0) falta('nombres')
   if (cfg.tipo === 'boda' && cfg.nombres?.length !== 2) errores.push('una boda lleva dos "nombres"')

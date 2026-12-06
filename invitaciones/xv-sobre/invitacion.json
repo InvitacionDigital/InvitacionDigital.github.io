@@ -1,0 +1,55 @@
+{
+  "tipo": "xv",
+  "nombres": [
+    "Cata"
+  ],
+  "fecha": "2027-05-15T21:00:00-03:00",
+  "frase": {
+    "texto": "Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que quiero los hace inolvidables."
+  },
+  "fiesta": {
+    "lugar": "Quinta Las Glicinas",
+    "direccion": "Ruta 8 km 50",
+    "desde": "21:00",
+    "hasta": "05:00",
+    "mapa": "https://maps.google.com/?q=Obelisco+Buenos+Aires"
+  },
+  "dressCode": {
+    "estilo": "Elegante sport",
+    "nota": "El rosa se lo dejamos a la cumpleañera"
+  },
+  "canciones": "https://forms.gle/ejemplo",
+  "confirmacion": {
+    "link": "https://forms.gle/ejemplo",
+    "hasta": "1 de mayo"
+  },
+  "regalo": {
+    "datos": [
+      [
+        "Titular",
+        "Catalina Ejemplo"
+      ],
+      [
+        "Alias",
+        "cata.xv.ejemplo"
+      ]
+    ]
+  },
+  "modelo": "sobre",
+  "colores": {
+    "primario": "#8e5a7a",
+    "claro": "#ecd3df",
+    "detalle": "#c27d9f",
+    "pie": "#5a3550"
+  },
+  "portada": {
+    "tipo": "foto",
+    "foto": "portada.jpg"
+  },
+  "fotos": [
+    "foto1.jpg",
+    "foto2.jpg",
+    "foto3.jpg",
+    "foto4.jpg"
+  ]
+}

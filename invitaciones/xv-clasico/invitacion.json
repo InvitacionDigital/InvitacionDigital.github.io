@@ -1,7 +1,9 @@
 {
   "modelo": "clasico",
   "tipo": "xv",
-  "nombres": ["Cata"],
+  "nombres": [
+    "Cata"
+  ],
   "fecha": "2027-05-15T21:00:00-03:00",
   "colores": {
     "primario": "#012240",
@@ -24,13 +26,28 @@
     "hasta": "05:00 hs",
     "mapa": "https://maps.google.com/?q=Obelisco+Buenos+Aires"
   },
-  "dressCode": { "estilo": "Elegante sport", "nota": "Evitar el color azul" },
+  "dressCode": {
+    "estilo": "Elegante sport",
+    "nota": "Evitar el color azul"
+  },
   "canciones": "https://forms.gle/ejemplo",
-  "confirmacion": { "link": "https://forms.gle/ejemplo" },
+  "confirmacion": {
+    "link": "https://forms.gle/ejemplo"
+  },
   "regalo": {
     "datos": [
-      ["Titular", "Catalina Ejemplo"],
-      ["Alias", "cata.xv.ejemplo"]
+      [
+        "Titular",
+        "Catalina Ejemplo"
+      ],
+      [
+        "Alias",
+        "cata.xv.ejemplo"
+      ]
     ]
-  }
+  },
+  "fotos": [
+    "foto1.jpg",
+    "foto2.jpg"
+  ]
 }

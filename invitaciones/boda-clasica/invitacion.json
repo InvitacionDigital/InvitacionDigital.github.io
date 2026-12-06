@@ -72,5 +72,12 @@
   "fotos": [
     "foto1.jpg",
     "foto2.jpg"
+  ],
+  "galeria": [
+    "galeria1.jpg",
+    "galeria2.jpg",
+    "galeria3.jpg",
+    "galeria4.jpg",
+    "galeria5.jpg"
   ]
 }

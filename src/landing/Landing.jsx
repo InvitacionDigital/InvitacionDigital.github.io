@@ -46,24 +46,60 @@ const IconoWhatsApp = ({ className = '' }) => (
   </svg>
 )
 
-// Botón de contacto: relleno, con el ícono de WhatsApp chiquito al lado del texto.
+// Botones: mayúsculas espaciadas. El principal relleno; el secundario claro con borde fino.
+const BOTON = 'inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-xs md:text-[0.8rem] font-semibold uppercase tracking-[0.2em] transition-colors'
+const BOTON_PRINCIPAL = 'bg-[#b0745f] text-white shadow-lg shadow-[#b0745f]/30 hover:bg-[#9c6451]'
+const BOTON_SECUNDARIO = 'bg-white/60 text-[#2f2925] border border-[#2f2925]/15 hover:bg-white'
+const BOTON_OSCURO = 'bg-[#2f2925] text-white shadow-lg hover:bg-black'
+
+// Botón de contacto (abre WhatsApp). Con ícono chiquito salvo que se pida sin.
 const BotonContacto = ({ children, claro = false, sinIcono = false, className = '' }) => (
-  <a
-    href={linkWhatsApp()}
-    target="_blank"
-    rel="noreferrer"
-    className={`inline-flex items-center justify-center gap-2 font-medium rounded-full px-7 py-3.5 transition-colors ${claro ? 'bg-white text-[#2f2925] shadow-md hover:bg-[#fbf6f1]' : 'bg-[#2f2925] text-white shadow-lg hover:bg-black'} ${className}`}
-  >
+  <a href={linkWhatsApp()} target="_blank" rel="noreferrer" className={`${BOTON} ${claro ? BOTON_SECUNDARIO : BOTON_OSCURO} ${className}`}>
     {!sinIcono && <IconoWhatsApp className="w-4 h-4 opacity-70" />}
     {children}
   </a>
 )
 
 const BotonModelos = ({ className = '' }) => (
-  <a href="#modelos" className={`inline-flex items-center justify-center font-medium rounded-full px-7 py-3.5 bg-[#b0745f] text-white shadow-lg shadow-[#b0745f]/25 hover:bg-[#9c6451] transition-colors ${className}`}>
-    Ver modelos
-  </a>
+  <a href="#modelos" className={`${BOTON} ${BOTON_PRINCIPAL} ${className}`}>Ver modelos</a>
 )
+
+// Isotipo: sobre con un corazón, en línea fina.
+const Logo = ({ className = '' }) => (
+  <svg viewBox="0 0 80 64" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M40 24c-6-4.2-10-7.6-10-11.6 0-3 2.3-5.2 5-5.2 2.2 0 4 1.3 5 3.2 1-1.9 2.8-3.2 5-3.2 2.7 0 5 2.2 5 5.2 0 4-4 7.4-10 11.6z" />
+    <path d="M34 13.5c.3-1.6 1.4-2.6 2.8-2.8" strokeWidth="1.1" />
+    <rect x="18" y="28" width="44" height="26" rx="2.5" />
+    <path d="M18.8 29.5 40 44l21.2-14.5" />
+    <path d="M18.8 53.2 33.5 40M61.2 53.2 46.5 40" strokeWidth="1.1" />
+    <path d="M10 41c2.5-2 4-2 6 0M64 41c2-2 3.5-2 6 0" strokeWidth="1.1" />
+    <g fill="currentColor" stroke="none">
+      <circle cx="40" cy="60" r="1.2" /><circle cx="7" cy="41" r="1" /><circle cx="73" cy="41" r="1" /><circle cx="40" cy="2.5" r="1" />
+    </g>
+  </svg>
+)
+
+const MENU = [['#modelos', 'Modelos'], ['#como-funciona', 'Cómo funciona'], ['#incluye', 'Qué incluye'], ['#preguntas', 'Preguntas']]
+
+function Encabezado() {
+  return (
+    <header className="absolute top-0 inset-x-0 z-20">
+      <div className="max-w-6xl mx-auto px-6 py-5 md:py-7 grid grid-cols-[auto_1fr_auto] items-center gap-6">
+        <a href="/" aria-label="Invitaciones Digitales" className="text-[#b0745f]">
+          <Logo className="w-16 md:w-[104px]" />
+        </a>
+        <nav className="hidden md:flex justify-center gap-9">
+          {MENU.map(([href, texto]) => (
+            <a key={href} href={href} className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#2f2925]/80 hover:text-[#b0745f] transition-colors">
+              {texto}
+            </a>
+          ))}
+        </nav>
+        <BotonContacto sinIcono className="col-start-3 !px-5 !py-3 md:!px-7 md:!py-3.5 !text-[0.68rem] md:!text-xs">Pedí la tuya</BotonContacto>
+      </div>
+    </header>
+  )
+}
 
 const Eyebrow = ({ children, claro = false }) => (
   <p className={`text-xs uppercase tracking-[0.3em] mb-3 ${claro ? 'text-white/60' : 'text-[#b0745f]'}`}>{children}</p>
@@ -129,7 +165,7 @@ function MensajeWhatsApp({ chico = false }) {
 
 function Portada() {
   return (
-    <section className="relative overflow-hidden bg-[#f6ebe1] px-6 pt-24 pb-12 md:pt-28 md:pb-16">
+    <section className="relative overflow-hidden bg-[#f6ebe1] px-6 pt-28 pb-12 md:pt-40 md:pb-20">
       <div className="absolute -top-40 -right-32 w-[520px] h-[520px] rounded-full bg-[#ecc9b6] blur-3xl opacity-50" />
       <div className="absolute -bottom-40 -left-40 w-[420px] h-[420px] rounded-full bg-[#fbf6f1] blur-3xl" />
       <div className="relative max-w-6xl mx-auto grid md:grid-cols-[1fr_1.15fr] gap-8 md:gap-6 items-center">
@@ -141,7 +177,7 @@ function Portada() {
           <p className="text-base md:text-lg text-[#5d5248] max-w-md mx-auto md:mx-0">
             Invitaciones personalizadas para casamientos, 15 años, cumpleaños y cualquier celebración. Con tus fotos, tus colores y confirmación de asistencia.
           </p>
-          <div className="hidden md:flex gap-3 mt-9">
+          <div className="hidden md:flex gap-4 mt-10">
             <BotonModelos />
             <BotonContacto claro sinIcono>Consultar</BotonContacto>
           </div>
@@ -257,21 +293,14 @@ function Paso({ n, titulo, texto }) {
 export default function Landing() {
   return (
     <div className="bg-white font-jost" style={{ color: TINTA }}>
-      <header className="absolute top-0 inset-x-0 z-20">
-        <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
-          <p className="font-play italic text-xl">Invitaciones Digitales</p>
-          <a href={linkWhatsApp()} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium rounded-full px-4 py-2 bg-white/70 hover:bg-white transition-colors">
-            Consultas
-          </a>
-        </div>
-      </header>
+      <Encabezado />
 
       <Portada />
       <Eventos />
       <Modelos />
       <ComoLlega />
 
-      <section className="px-6 py-20 md:py-24">
+      <section id="como-funciona" className="px-6 py-20 md:py-24 scroll-mt-4">
         <Aparecer className="text-center mb-14">
           <Eyebrow>Simple y rápido</Eyebrow>
           <h2 className="font-play text-4xl md:text-5xl">¿Cómo <em>funciona</em>?</h2>
@@ -283,7 +312,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="px-6 py-20 md:py-24 bg-[#2f2925] text-white">
+      <section id="incluye" className="px-6 py-20 md:py-24 bg-[#2f2925] text-white scroll-mt-4">
         <Aparecer className="text-center mb-14">
           <Eyebrow claro>Todo en un solo lugar</Eyebrow>
           <h2 className="font-play text-4xl md:text-5xl">Qué <em>incluye</em></h2>
@@ -318,7 +347,7 @@ export default function Landing() {
         </section>
       )}
 
-      <section className="px-6 py-20 md:py-24 max-w-3xl mx-auto">
+      <section id="preguntas" className="px-6 py-20 md:py-24 max-w-3xl mx-auto scroll-mt-4">
         <Aparecer className="text-center mb-12">
           <h2 className="font-play text-4xl md:text-5xl">Preguntas <em>frecuentes</em></h2>
         </Aparecer>

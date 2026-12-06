@@ -47,7 +47,7 @@ const IconoWhatsApp = ({ className = '' }) => (
 )
 
 // Botones: mayúsculas espaciadas. El principal relleno; el secundario claro con borde fino.
-const BOTON = 'inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-xs md:text-[0.8rem] font-semibold uppercase tracking-[0.2em] transition-colors'
+const BOTON = 'inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-xs md:text-[0.8rem] font-medium uppercase tracking-[0.2em] transition-colors'
 const BOTON_PRINCIPAL = 'bg-[#b0745f] text-white shadow-lg shadow-[#b0745f]/30 hover:bg-[#9c6451]'
 const BOTON_SECUNDARIO = 'bg-white/60 text-[#2f2925] border border-[#2f2925]/15 hover:bg-white'
 const BOTON_OSCURO = 'bg-[#2f2925] text-white shadow-lg hover:bg-black'
@@ -64,18 +64,16 @@ const BotonModelos = ({ className = '' }) => (
   <a href="#modelos" className={`${BOTON} ${BOTON_PRINCIPAL} ${className}`}>Ver modelos</a>
 )
 
-// Isotipo: sobre con un corazón, en línea fina.
+// Isotipo: sobre con la tarjeta asomando y sello de cera, en línea fina.
 const Logo = ({ className = '' }) => (
-  <svg viewBox="0 0 80 64" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M40 24c-6-4.2-10-7.6-10-11.6 0-3 2.3-5.2 5-5.2 2.2 0 4 1.3 5 3.2 1-1.9 2.8-3.2 5-3.2 2.7 0 5 2.2 5 5.2 0 4-4 7.4-10 11.6z" />
-    <path d="M34 13.5c.3-1.6 1.4-2.6 2.8-2.8" strokeWidth="1.1" />
-    <rect x="18" y="28" width="44" height="26" rx="2.5" />
-    <path d="M18.8 29.5 40 44l21.2-14.5" />
-    <path d="M18.8 53.2 33.5 40M61.2 53.2 46.5 40" strokeWidth="1.1" />
-    <path d="M10 41c2.5-2 4-2 6 0M64 41c2-2 3.5-2 6 0" strokeWidth="1.1" />
-    <g fill="currentColor" stroke="none">
-      <circle cx="40" cy="60" r="1.2" /><circle cx="7" cy="41" r="1" /><circle cx="73" cy="41" r="1" /><circle cx="40" cy="2.5" r="1" />
-    </g>
+  <svg viewBox="0 0 64 56" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M14 30V8.5A2.5 2.5 0 0 1 16.5 6h31A2.5 2.5 0 0 1 50 8.5V30" />
+    <path d="M24 13.5h16M27.5 18h9" strokeWidth="1.2" />
+    <rect x="6" y="22" width="52" height="30" rx="3" fill="#fdfaf7" />
+    <path d="M6.8 23 32 40l25.2-17" />
+    <path d="M7 51 26 36.5M57 51 38 36.5" strokeWidth="1.2" />
+    <circle cx="32" cy="40" r="4.6" fill="currentColor" stroke="none" />
+    <circle cx="32" cy="40" r="2.4" stroke="#fdfaf7" strokeWidth="0.9" />
   </svg>
 )
 
@@ -86,11 +84,11 @@ function Encabezado() {
     <header className="sticky top-0 z-30 bg-[#fdfaf7]/95 backdrop-blur border-t-4 border-t-[#b0745f] border-b border-b-[#2f2925]/10 shadow-[0_6px_24px_-18px_rgba(47,41,37,0.5)]">
       <div className="max-w-6xl mx-auto px-6 py-3 md:py-4 grid grid-cols-[auto_1fr_auto] items-center gap-6">
         <a href="/" aria-label="Invitaciones Digitales" className="text-[#b0745f]">
-          <Logo className="w-14 md:w-[84px]" />
+          <Logo className="w-12 md:w-[68px]" />
         </a>
         <nav className="hidden md:flex justify-center gap-9">
           {MENU.map(([href, texto]) => (
-            <a key={href} href={href} className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#2f2925]/80 hover:text-[#b0745f] transition-colors">
+            <a key={href} href={href} className="text-[0.72rem] font-normal uppercase tracking-[0.22em] text-[#2f2925]/75 hover:text-[#b0745f] transition-colors">
               {texto}
             </a>
           ))}

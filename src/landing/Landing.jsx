@@ -309,7 +309,6 @@ function Pie() {
       </div>
       <div className="max-w-6xl mx-auto mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row gap-2 justify-between font-inter text-xs text-white/45">
         <p>© {new Date().getFullYear()} Invitaciones Digitales</p>
-        <p>Hecho con cariño en Argentina</p>
       </div>
     </footer>
   )

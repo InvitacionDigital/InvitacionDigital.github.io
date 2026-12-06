@@ -80,13 +80,14 @@ function Celular({ src, poster, titulo, escala = 1 }) {
   return (
     <div className="mx-auto rounded-[2.6rem] bg-neutral-900 p-[10px] shadow-2xl ring-1 ring-black/10" style={{ width: 244 * escala, height: 512 * escala }}>
       <div className="relative w-full h-full rounded-[2rem] overflow-hidden bg-[#f6f2ec]">
-        <img src={poster} alt="" className="absolute inset-0 w-full h-full object-cover object-top" onError={(e) => { e.currentTarget.style.display = 'none' }} />
+        {/* Se saca al cargar: la invitación tiene fondo transparente y si no se vería detrás al scrollear */}
+        {!cargado && <img src={poster} alt="" className="absolute inset-0 w-full h-full object-cover object-top" onError={(e) => { e.currentTarget.style.display = 'none' }} />}
         <iframe
           src={src}
           title={titulo}
           loading="lazy"
           onLoad={() => setTimeout(() => setCargado(true), 400)}
-          className={`absolute top-0 left-0 border-0 origin-top-left transition-opacity duration-500 ${cargado ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute top-0 left-0 border-0 origin-top-left bg-white ${cargado ? 'opacity-100' : 'opacity-0'}`}
           style={{ width: 374, height: altoPantalla / reduccion, transform: `scale(${reduccion})` }}
         />
       </div>

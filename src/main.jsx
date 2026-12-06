@@ -2,11 +2,10 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import './index.css'
 import Clasico from './modelos/clasico/Clasico.jsx'
-import PortadaClasico from './modelos/clasico/Portada.jsx'
 import TarjetaCompartir from './comun/TarjetaCompartir.jsx'
 
 // Cada modelo es un layout distinto que recibe el mismo invitacion.json.
-const MODELOS = { clasico: { Pagina: Clasico, Portada: PortadaClasico } }
+const MODELOS = { clasico: { Pagina: Clasico } }
 
 const cfg = JSON.parse(document.getElementById('config').textContent)
 
@@ -21,11 +20,11 @@ const variables = {
 }
 for (const [k, v] of Object.entries(variables)) document.documentElement.style.setProperty(k, v)
 
-const { Pagina, Portada } = MODELOS[cfg.modelo || 'clasico'] || MODELOS.clasico
+const { Pagina } = MODELOS[cfg.modelo || 'clasico'] || MODELOS.clasico
 const modoCompartir = window.location.hash === '#og'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    {modoCompartir ? <TarjetaCompartir cfg={cfg} Portada={Portada} /> : <Pagina cfg={cfg} />}
+    {modoCompartir ? <TarjetaCompartir cfg={cfg} /> : <Pagina cfg={cfg} />}
   </React.StrictMode>,
 )

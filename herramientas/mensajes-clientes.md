@@ -27,29 +27,25 @@ Lugar, dirección, hora de inicio y de fin
 *6. Dress code* (opcional)
 Por ejemplo: Elegante, Elegante sport, Informal. Si querés, una aclaración (colores a evitar, etc.)
 
-*7. Confirmación de asistencia*
-• Hasta qué fecha pueden confirmar los invitados
-• Un mail de Gmail para compartirte la planilla con las respuestas
-
-*8. Canciones*
+*7. Canciones*
 ¿Querés que los invitados puedan sugerir temas para la fiesta? Sí / No
 
-*9. Regalos* (opcional)
+*8. Regalos* (opcional)
 Titular, banco, CBU y/o alias. Si va a haber cofre o urna, también.
 
-*10. Fotos*
+*9. Fotos*
 • Una para la portada
 • Entre 2 y 6 para la invitación
 • Si querés carrusel, hasta 10 más
 Mandalas *como documento* 📎 así no pierden calidad.
 
-*11. Música* (opcional)
+*10. Música* (opcional)
 El tema que querés que suene de fondo (link de YouTube o Spotify)
 
-*12. Colores y estilo*
+*11. Colores y estilo*
 Los colores de la fiesta, o una imagen de Pinterest que te guste de inspiración
 
-*13. Frase o aclaraciones* (opcional)
+*12. Frase o aclaraciones* (opcional)
 Una frase de bienvenida, o avisos como "evento solo para adultos". Si no, elegimos una nosotros.
 
 Todo lo que pongas se va a ver en la invitación, que es accesible para quien tenga el link. Cualquier duda me preguntás 😊
@@ -64,15 +60,15 @@ Todo lo que pongas se va a ver en la invitación, que es accesible para quien te
 
 Revisala con tiempo y avisame si querés cambiar algo. Cuando esté todo bien, ya la podés mandar por WhatsApp o compartir donde quieras: al pegar el link aparece una vista previa con los nombres y la fecha.
 
-📋 Las confirmaciones de asistencia van a ir llegando a esta planilla (te la compartí a tu mail):
+📋 Las confirmaciones de asistencia van a ir llegando a esta planilla:
 [link de la planilla]
 ```
 
 ## Uso interno: de la respuesta a la invitación publicada
 
 1. Pegarle a Claude la respuesta del cliente y guardar las fotos en `invitaciones/<slug>/` (slug corto y sin espacios, p. ej. `sofiymartin`).
-2. Claude arma `invitaciones/<slug>/invitacion.json` siguiendo la tabla de campos del README. El modelo y los colores salen de los puntos 1 y 12; si mandaron Pinterest, se eligen colores que combinen.
-3. `npm run formularios -- <slug> <gmail del cliente>`: crea el formulario de confirmación (y el de canciones si dijo que sí), comparte la planilla y escribe los links en el JSON.
+2. Claude arma `invitaciones/<slug>/invitacion.json` siguiendo la tabla de campos del README. El modelo y los colores salen de los puntos 1 y 11; si mandaron Pinterest, se eligen colores que combinen.
+3. `npm run formularios -- <slug> [mail del cliente]`: crea el formulario de confirmación (y el de canciones si dijo que sí), comparte la planilla y escribe los links en el JSON.
 4. Música: guardar el mp3 en la carpeta y agregar `"musica": "cancion.mp3"`.
 5. `npm run dev` para revisarla en `http://localhost:5173/<slug>/`, después commit y push: se publica sola en `https://invitaciondigital.github.io/<slug>/`.
 6. Mandar el mensaje de entrega (punto 2) con el link de la invitación y el de la planilla que imprimió el paso 3.

@@ -89,7 +89,7 @@ for (const categoria of CATEGORIAS) {
 try {
   await enParalelo(tareas)
   // Al final, porque la portada de la landing usa las capturas de las demos.
-  await intentar('og-landing.jpg', () => capturar(base, path.join('dist', 'og-landing.jpg')))
+  await intentar('og-landing.jpg', () => capturar(`${base}#og`, path.join('dist', 'og-landing.jpg')))
 } finally {
   servidor.httpServer.close()
   fs.rmSync(tmp, { recursive: true, force: true })

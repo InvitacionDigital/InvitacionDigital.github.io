@@ -8,7 +8,7 @@ Cambiar lo que está entre corchetes antes de mandar.
 Sirve para cualquier evento: casamiento, 15, cumpleaños, bautismo, etc.
 
 ```
-¡Hola! 💌 Para armar tu invitación necesito estos datos. Podés responder todo junto o de a partes, como te quede cómodo.
+¡Hola! Para armar tu invitación necesito estos datos. Podés responder todo junto o de a partes, como te quede cómodo.
 
 *1. Modelo*
 Clásico, Moderno o Sobre (los ves en https://invitaciondigital.github.io/#modelos)

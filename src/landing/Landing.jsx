@@ -157,7 +157,7 @@ function Portada() {
         <Aparecer className="text-center md:text-left">
           <Eyebrow>Invitaciones digitales</Eyebrow>
           <h1 className="font-play text-[2.5rem] md:text-[4.2rem] leading-[1.05] mb-5">
-            Tu invitación, <em className="text-[#b0745f] whitespace-nowrap">a un clic</em> de distancia.
+            Tu invitación está <em className="text-[#b0745f] whitespace-nowrap">a un clic</em> de distancia.
           </h1>
           <p className="text-base md:text-lg text-[#5d5248] max-w-md mx-auto md:mx-0">
             Invitaciones personalizadas para casamientos, 15 años, cumpleaños y cualquier celebración. Con tus fotos, tus colores y confirmación de asistencia.

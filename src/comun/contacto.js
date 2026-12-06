@@ -1,5 +1,16 @@
-// Datos de contacto del negocio: los usan el pie de cada invitación y la landing.
-export const WHATSAPP = '541123481322'
+// WhatsApp del vendedor: aparece en el pie de cada invitación ("¿Querés la tuya?") y en la landing.
+// Cada invitación puede traer el suyo en "vendedor" (el de quien la vendió); si no, va este.
+export const WHATSAPP_POR_DEFECTO = '11 3095 4373'
 
-export const linkWhatsApp = (texto = 'Hola, quiero consultar por una invitación digital personalizada') =>
-  `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`
+// Acepta el número como lo escribiría cualquiera ("11 3095-4373", "+54 9 11 3095 4373", ...)
+// y lo pasa al formato internacional que pide wa.me (Argentina, celular: 549 + área + número).
+export function normalizarWhatsApp(numero) {
+  let n = String(numero).replace(/\D/g, '')
+  if (n.startsWith('0')) n = n.slice(1) // 011 ...
+  if (n.length === 10) n = `549${n}` // 11 3095 4373
+  else if (n.length === 12 && n.startsWith('54')) n = `549${n.slice(2)}` // 54 11 3095 4373
+  return n
+}
+
+export const linkWhatsApp = (numero = WHATSAPP_POR_DEFECTO, texto = 'Hola, quiero consultar por una invitación digital personalizada') =>
+  `https://wa.me/${normalizarWhatsApp(numero || WHATSAPP_POR_DEFECTO)}?text=${encodeURIComponent(texto)}`

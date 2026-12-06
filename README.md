@@ -5,18 +5,19 @@ Todas las invitaciones en un solo sitio: cada carpeta de `invitaciones/` se publ
 
 ## Modelos y demos
 
-| Modelo | `"modelo"` | Demo boda | Demo XV |
-|---|---|---|---|
-| Clásico: tarjetas con detalles dorados y GIFs (diseño de NeriYFran) | `clasico` | [/boda-clasica/](https://invitaciondigital.github.io/boda-clasica/) | [/xv-clasico/](https://invitaciondigital.github.io/xv-clasico/) |
-| Moderno: foto a pantalla completa, itinerario y collage | `moderno` | [/boda-moderna/](https://invitaciondigital.github.io/boda-moderna/) | [/xv-moderno/](https://invitaciondigital.github.io/xv-moderno/) |
-| Sobre: se abre con sello de cera, estilo papelería | `sobre` | [/boda-sobre/](https://invitaciondigital.github.io/boda-sobre/) | [/xv-sobre/](https://invitaciondigital.github.io/xv-sobre/) |
+| Modelo | `"modelo"` | Boda | XV | Otro evento |
+|---|---|---|---|---|
+| Clásico: tarjetas con detalles dorados y GIFs (diseño de NeriYFran) | `clasico` | [/boda-clasica/](https://invitaciondigital.github.io/boda-clasica/) | [/xv-clasico/](https://invitaciondigital.github.io/xv-clasico/) | [/evento-clasico/](https://invitaciondigital.github.io/evento-clasico/) |
+| Moderno: foto a pantalla completa, itinerario y collage | `moderno` | [/boda-moderna/](https://invitaciondigital.github.io/boda-moderna/) | [/xv-moderno/](https://invitaciondigital.github.io/xv-moderno/) | [/evento-moderno/](https://invitaciondigital.github.io/evento-moderno/) |
+| Sobre: se abre con sello de cera, estilo papelería | `sobre` | [/boda-sobre/](https://invitaciondigital.github.io/boda-sobre/) | [/xv-sobre/](https://invitaciondigital.github.io/xv-sobre/) | [/evento-sobre/](https://invitaciondigital.github.io/evento-sobre/) |
 
-Las demos tienen datos inventados y fotos libres de [Unsplash](https://unsplash.com/license).
+Las demos tienen datos inventados y fotos genéricas sin caras (anillos, flores, salones,
+decoración), libres de [Unsplash](https://unsplash.com/license).
 En el modelo Sobre, `/<slug>/#abierto` muestra la invitación sin el sobre.
 
 La landing muestra las demos dentro de celulares. Los precios se cargan en `PRECIOS`, al
 principio de `src/landing/Landing.jsx` (vacío = la sección no aparece). El número de WhatsApp
-está en `src/comun/contacto.js`.
+por defecto está en `src/comun/contacto.js` (cada invitación puede traer el suyo en `vendedor`).
 
 ## Cómo hacer una invitación nueva
 
@@ -44,8 +45,9 @@ como opcionales no aparecen si no están en el JSON.
 | Campo | Obligatorio | Ejemplo / descripción |
 |---|---|---|
 | `modelo` | no | `"clasico"` (por defecto), `"moderno"` o `"sobre"` |
-| `tipo` | sí | `"boda"`, `"xv"` o `"cumple"`. Cambia los textos de la portada y las secciones |
-| `nombres` | sí | `["Sofi", "Martín"]` para boda; `["Cata"]` para xv/cumple |
+| `tipo` | sí | `"boda"`, `"xv"`, `"cumple"` o `"evento"` (cualquier otra celebración). Cambia los textos de la portada y las secciones |
+| `nombres` | sí | `["Sofi", "Martín"]` para boda; `["Cata"]` para xv/cumple; para evento, el título: `["Fiesta de Egresados"]` |
+| `vendedor` | no | WhatsApp de quien vendió la invitación, para el pie "¿Querés la tuya?". Se escribe como sea (`"11 3095 4373"`). Si falta, va el número por defecto de `src/comun/contacto.js` |
 | `fecha` | sí | `"2027-03-20T19:00:00-03:00"`. Se usa en la portada y la cuenta regresiva |
 | `colores.primario` | sí | Color principal (textos, botones, franjas) |
 | `colores.oscuro` / `claro` / `detalle` / `pie` | no | Si faltan se derivan del primario. `detalle` = esquinas de las tarjetas y nombres en boda |
@@ -53,7 +55,7 @@ como opcionales no aparecen si no están en el JSON.
 | `portada.tipo` | sí | `"diseno"` (imagen vertical tipo Pinterest) o `"foto"` (foto del cliente) |
 | `portada.fondo` / `portada.foto` | sí | El archivo según el tipo. Ideal vertical 9:16 (p. ej. 1080x1920). Moderno y Sobre lucen mejor con `"foto"` |
 | `portada.encabezado` | no | Boda: texto en arco, por defecto `"¡Nos casamos!"` |
-| `portada.subtitulo` / `portada.numero` | no | XV/cumple: `"Mis 15 años"` y `"XV"` por defecto; para un cumple, p. ej. `"Mis 30"` y `"30"` |
+| `portada.subtitulo` / `portada.numero` | no | XV/cumple/evento: `"Mis 15 años"` y `"XV"` por defecto en XV; para un cumple, p. ej. `"Mis 30"` y `"30"`; en evento, `"Te invitamos a"` |
 | `portada.marco` | no | `true` dibuja el rectángulo dorado de NeriYFran |
 | `portada.colorTexto` / `colorFecha` | no | Para ajustar contraste sobre el fondo |
 | `musica` | no | `"cancion.mp3"`. Clásico pregunta "¿Ingresar con música?"; Moderno muestra un botón flotante; Sobre la arranca al abrir el sobre |

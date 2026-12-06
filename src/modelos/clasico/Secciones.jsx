@@ -5,7 +5,7 @@ import Carrusel from '../../comun/Carrusel'
 import { linkWhatsApp } from '../../comun/contacto'
 
 const icono = (cfg, nombre) => `/comun/iconos/${cfg.iconos || 'dorado'}/${nombre}.gif`
-const esBoda = (cfg) => cfg.tipo === 'boda'
+import { esBoda, enPlural, textoConfirmacion } from '../../comun/textos'
 
 function Esquinas({ opacas }) {
   const o = opacas ? '' : 'opacity-50'
@@ -134,7 +134,7 @@ export function Canciones({ cfg }) {
       <Titulo>Play List</Titulo>
       <img src={icono(cfg, 'microGif')} alt="" className="w-[80px]" />
       <p className="text-lg px-4">
-        ¡{esBoda(cfg) ? 'Ayudanos' : 'Ayudame'} sugiriendo las <strong>canciones</strong> que pensás que no pueden faltar en la <strong>fiesta</strong>!
+        ¡{enPlural(cfg) ? 'Ayudanos' : 'Ayudame'} sugiriendo las <strong>canciones</strong> que pensás que no pueden faltar en la <strong>fiesta</strong>!
       </p>
       <Boton href={cfg.canciones}>AÑADÍ TU TEMA</Boton>
     </Tarjeta>
@@ -147,7 +147,7 @@ export function Confirmacion({ cfg }) {
     <Tarjeta>
       <Titulo>¿Venís?</Titulo>
       <p className="text-lg px-4">
-        {c.texto || (esBoda(cfg) ? 'Contamos con tu presencia.' : 'Cuento con tu presencia.')}
+        {textoConfirmacion(cfg)}
         <br /><strong>¡Confirmá tu asistencia{c.hasta ? ` antes del ${c.hasta}` : ''}!</strong>
       </p>
       <img src={icono(cfg, 'calendarGIF')} alt="" className="w-[120px] translate-x-3" />
@@ -160,7 +160,9 @@ export function Regalo({ cfg }) {
   const r = cfg.regalo
   const texto = r.texto || (esBoda(cfg)
     ? 'Lo que más queremos es compartir con ustedes nuestro gran día ✨, pero si desean regalarnos algo pueden hacer clic en el siguiente botón.'
-    : 'Lo más importante es que me acompañes en este día tan especial ✨, pero si deseás hacerme un regalo podés hacer clic en el siguiente botón.')
+    : enPlural(cfg)
+      ? 'Lo más importante es que nos acompañes ✨, pero si deseás hacernos un regalo podés hacer clic en el siguiente botón.'
+      : 'Lo más importante es que me acompañes en este día tan especial ✨, pero si deseás hacerme un regalo podés hacer clic en el siguiente botón.')
   const titulo = esBoda(cfg) ? cfg.nombres.join(' y ') : cfg.nombres[0]
   return (
     <Tarjeta oscura>
@@ -197,11 +199,11 @@ export function Gracias() {
   )
 }
 
-export function Pie() {
+export function Pie({ cfg }) {
   return (
     <footer className="text-center bg-footer py-6 px-6 w-full">
       <a
-        href={linkWhatsApp()}
+        href={linkWhatsApp(cfg.vendedor)}
         className="font-pop text-white text-xs"
       >
         ® Invitaciones digitales Web - <span className="font-bold">click aquí</span> si querés tu propia invitación personalizada

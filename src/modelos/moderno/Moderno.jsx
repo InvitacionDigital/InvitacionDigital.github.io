@@ -212,7 +212,7 @@ export default function Moderno({ cfg }) {
         </Aparecer>
       </section>
       <footer className="bg-footer text-center py-6 px-6">
-        <a href={linkWhatsApp()} className="font-jost text-white/80 text-[11px] tracking-wide">
+        <a href={linkWhatsApp(cfg.vendedor)} className="font-jost text-white/80 text-[11px] tracking-wide">
           Invitaciones Digitales · <span className="font-medium text-white">¿Querés la tuya? Escribinos</span>
         </a>
       </footer>

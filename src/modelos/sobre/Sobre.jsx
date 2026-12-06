@@ -247,7 +247,7 @@ export default function Sobre({ cfg }) {
         </Aparecer>
       </main>
       <footer className="bg-footer text-center py-6 px-6">
-        <a href={linkWhatsApp()} className="font-corm text-white/80 text-sm tracking-wide">
+        <a href={linkWhatsApp(cfg.vendedor)} className="font-corm text-white/80 text-sm tracking-wide">
           Invitaciones Digitales · <span className="text-white">¿Querés la tuya? Escribinos</span>
         </a>
       </footer>

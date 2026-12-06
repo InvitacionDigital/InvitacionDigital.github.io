@@ -53,7 +53,7 @@ export function validar(slug, cfg) {
   const falta = (campo) => errores.push(`falta "${campo}"`)
   if (!SLUG_VALIDO.test(slug)) errores.push('el nombre de la carpeta solo puede tener minúsculas, números y guiones')
   if (cfg.modelo && !['clasico', 'moderno', 'sobre'].includes(cfg.modelo)) errores.push('"modelo" debe ser "clasico", "moderno" o "sobre"')
-  if (!['boda', 'xv', 'cumple'].includes(cfg.tipo)) errores.push('"tipo" debe ser "boda", "xv" o "cumple"')
+  if (!['boda', 'xv', 'cumple', 'evento'].includes(cfg.tipo)) errores.push('"tipo" debe ser "boda", "xv", "cumple" o "evento"')
   if (!Array.isArray(cfg.nombres) || cfg.nombres.length === 0) falta('nombres')
   if (cfg.tipo === 'boda' && cfg.nombres?.length !== 2) errores.push('una boda lleva dos "nombres"')
   if (!cfg.fecha || Number.isNaN(Date.parse(cfg.fecha))) errores.push('"fecha" debe tener el formato 2026-02-21T20:00:00-03:00')
@@ -83,6 +83,7 @@ function tituloPorDefecto(cfg) {
   const [a, b] = cfg.nombres
   if (cfg.tipo === 'boda') return `Estás invitado/a a la boda de ${a} y ${b} 🥳🎉`
   if (cfg.tipo === 'xv') return `Estás invitado/a a los 15 de ${a} 🥳🎉`
+  if (cfg.tipo === 'evento') return `Estás invitado/a: ${a} 🥳🎉`
   return `Estás invitado/a al cumple de ${a} 🥳🎉`
 }
 
@@ -90,6 +91,7 @@ function pestaniaPorDefecto(cfg) {
   const [a, b] = cfg.nombres
   if (cfg.tipo === 'boda') return `Boda de ${a} y ${b}`
   if (cfg.tipo === 'xv') return `Mis 15 - ${a}`
+  if (cfg.tipo === 'evento') return a
   return `Cumple de ${a}`
 }
 

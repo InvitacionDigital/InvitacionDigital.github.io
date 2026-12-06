@@ -1,0 +1,56 @@
+{
+  "tipo": "evento",
+  "nombres": [
+    "Tu Evento"
+  ],
+  "fecha": "2027-08-14T21:00:00-03:00",
+  "portada": {
+    "tipo": "foto",
+    "foto": "portada.jpg",
+    "subtitulo": "Te invitamos a"
+  },
+  "frase": {
+    "texto": "Cumpleaños, aniversarios, egresos, bautismos, baby showers… Esta invitación se adapta a lo que quieras celebrar.",
+    "aclaracion": "Los textos, las fotos y los colores son de ejemplo."
+  },
+  "fiesta": {
+    "lugar": "Salón de Eventos",
+    "direccion": "Av. Ejemplo 1234",
+    "desde": "21:00",
+    "hasta": "04:00",
+    "mapa": "https://maps.google.com/?q=Obelisco+Buenos+Aires"
+  },
+  "dressCode": {
+    "estilo": "Sport elegante"
+  },
+  "canciones": "https://forms.gle/ejemplo",
+  "confirmacion": {
+    "link": "https://forms.gle/ejemplo",
+    "hasta": "1 de agosto"
+  },
+  "regalo": {
+    "datos": [
+      [
+        "Titular",
+        "Nombre Ejemplo"
+      ],
+      [
+        "Alias",
+        "tu.evento.ejemplo"
+      ]
+    ]
+  },
+  "modelo": "sobre",
+  "colores": {
+    "primario": "#3b5b8c",
+    "claro": "#d6e2f0",
+    "detalle": "#6b8cbf",
+    "pie": "#26406a"
+  },
+  "fotos": [
+    "foto1.jpg",
+    "foto2.jpg",
+    "foto3.jpg",
+    "foto4.jpg"
+  ]
+}

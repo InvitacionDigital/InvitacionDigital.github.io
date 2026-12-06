@@ -28,7 +28,7 @@ export default function Clasico({ cfg }) {
       {fotos.slice(2).map((f) => <Foto key={f} src={f} />)}
       {cfg.regalo && <Regalo cfg={cfg} />}
       <Gracias />
-      <Pie />
+      <Pie cfg={cfg} />
     </div>
   )
 }

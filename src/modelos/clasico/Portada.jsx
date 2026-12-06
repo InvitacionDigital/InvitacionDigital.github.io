@@ -1,5 +1,6 @@
 import React from 'react'
 import { fechaCorta } from '../../comun/fecha'
+import { encabezado } from '../../comun/textos'
 
 // Texto en arco, como el "¡Nos casamos!" de las invitaciones originales.
 function TextoCurvo({ texto, color }) {
@@ -38,20 +39,21 @@ function Boda({ cfg, color, colorFecha }) {
   )
 }
 
-// XV y cumpleaños: fecha arriba, nombre grande con un número o "XV" de fondo.
+// XV, cumpleaños y otros eventos: fecha arriba, nombre (o título) grande con un número o "XV" de fondo.
 function Cumple({ cfg, color, colorFecha }) {
-  const xv = cfg.tipo === 'xv'
-  const fondo = cfg.portada.numero || (xv ? 'XV' : '')
-  const subtitulo = cfg.portada.subtitulo || (xv ? 'Mis 15 años' : 'Mi cumple')
+  const evento = cfg.tipo === 'evento'
+  const fondo = cfg.portada.numero || (cfg.tipo === 'xv' ? 'XV' : '')
+  const subtitulo = <h2 className="relative text-xl">{encabezado(cfg)}</h2>
   return (
     <>
       <Fecha fecha={cfg.fecha} color={colorFecha} />
-      <div className="text-7xl text-center min-w-[205px] relative my-12" style={{ color }}>
+      <div className="text-7xl text-center min-w-[205px] max-w-[330px] relative my-12" style={{ color }}>
         {fondo && (
           <h2 className="text-secondary opacity-40 text-[10rem] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">{fondo}</h2>
         )}
-        <h1 className="relative font-semibold">{cfg.nombres[0]}</h1>
-        <h1 className="relative text-xl">{subtitulo}</h1>
+        {evento && subtitulo}
+        <h1 className="relative font-semibold leading-tight">{cfg.nombres[0]}</h1>
+        {!evento && subtitulo}
       </div>
       <span className="border-b w-44 h-0" style={{ borderColor: colorFecha }} />
     </>

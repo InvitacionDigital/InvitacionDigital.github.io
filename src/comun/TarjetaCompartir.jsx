@@ -1,17 +1,13 @@
 import React from 'react'
 import { fechaCorta } from './fecha'
+import { encabezado, nombresJuntos } from './textos'
 
 // Vista de 1200x630 que se abre con /<slug>/#og. El build la captura con Chrome
 // para generar og.jpg, la imagen que muestra WhatsApp al pegar el link.
 // Es un diseño horizontal propio (no la portada vertical achicada) para que ocupe toda la vista previa.
 const ANCHO = 1200, ALTO = 630
 
-function textos(cfg) {
-  const [a, b] = cfg.nombres
-  if (cfg.tipo === 'boda') return { arriba: cfg.portada.encabezado || '¡Nos casamos!', nombre: `${a} y ${b}` }
-  if (cfg.tipo === 'xv') return { arriba: cfg.portada.subtitulo || 'Mis 15 años', nombre: a }
-  return { arriba: cfg.portada.subtitulo || 'Mi cumple', nombre: a }
-}
+const textos = (cfg) => ({ arriba: encabezado(cfg), nombre: nombresJuntos(cfg) })
 
 // ancho: espacio disponible en px. La letra se achica para que los nombres largos entren en una línea
 // (en Dancing Script cada letra ocupa en promedio ~0.45 de su tamaño).

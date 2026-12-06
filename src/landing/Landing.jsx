@@ -19,19 +19,19 @@ const MODELOS = [
     id: 'clasico',
     nombre: 'Clásico',
     descripcion: 'Tarjetas con detalles dorados, íconos animados y el diseño de portada que elijas (por ejemplo, de Pinterest).',
-    demos: { boda: 'boda-clasica', xv: 'xv-clasico' },
+    demos: { boda: 'boda-clasica', xv: 'xv-clasico', evento: 'evento-clasico' },
   },
   {
     id: 'moderno',
     nombre: 'Moderno',
     descripcion: 'Tu foto a pantalla completa, tipografía elegante, itinerario del día y collage de fotos.',
-    demos: { boda: 'boda-moderna', xv: 'xv-moderno' },
+    demos: { boda: 'boda-moderna', xv: 'xv-moderno', evento: 'evento-moderno' },
   },
   {
     id: 'sobre',
     nombre: 'Sobre',
     descripcion: 'Se abre como un sobre con sello de cera y sigue en estilo papelería fina, con fotos tipo polaroid.',
-    demos: { boda: 'boda-sobre', xv: 'xv-sobre' },
+    demos: { boda: 'boda-sobre', xv: 'xv-sobre', evento: 'evento-sobre' },
   },
 ]
 
@@ -46,6 +46,7 @@ const INCLUYE = [
 
 const PREGUNTAS = [
   ['¿Cómo la comparto?', 'Te damos un link propio (por ejemplo invitaciondigital.github.io/sofiymartin) para mandar por WhatsApp, Instagram o donde quieras. Al pegarlo se ve una vista previa con los nombres y la fecha.'],
+  ['¿Sirve para otros eventos?', 'Sí. Además de casamientos y 15, hacemos invitaciones para cumpleaños, aniversarios, egresos, bautismos, baby showers o lo que quieras celebrar. Mirá el ejemplo en “Otros eventos”.'],
   ['¿Qué tengo que mandar?', 'Los datos del evento (fecha, horarios, lugares), las fotos que quieras usar, los colores y, si querés, la canción y los datos para regalos. Te pasamos una lista por WhatsApp.'],
   ['¿Puedo pedir cambios?', 'Sí. Antes de publicarla te la mostramos para que la revises y ajustemos lo que haga falta.'],
   ['¿Funciona en cualquier celular?', 'Sí, se abre en el navegador de cualquier celular o computadora, sin instalar nada.'],
@@ -76,8 +77,8 @@ function Modelos() {
         <h2 className="font-play italic text-4xl md:text-5xl text-[#3b332c] mb-4">Tres modelos</h2>
         <p className="font-jost text-[#5d5248]">Son invitaciones reales funcionando: scrolleá y tocá adentro de cada celular.</p>
       </Aparecer>
-      <div className="flex justify-center gap-2 mb-12 font-jost text-sm">
-        {[['boda', 'Casamiento'], ['xv', '15 años']].map(([id, texto]) => (
+      <div className="flex flex-wrap justify-center gap-2 mb-12 font-jost text-sm">
+        {[['boda', 'Casamiento'], ['xv', '15 años'], ['evento', 'Otros eventos']].map(([id, texto]) => (
           <button
             key={id}
             onClick={() => setTipo(id)}
@@ -139,7 +140,7 @@ export default function Landing() {
         <div className="absolute -bottom-40 -left-40 w-[420px] h-[420px] rounded-full bg-[#e7ece3] blur-3xl opacity-70" />
         <div className="relative max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
           <Aparecer className="text-center md:text-left">
-            <p className="text-xs uppercase tracking-[0.35em] text-[#8a7a6a] mb-5">Casamientos · 15 años · Cumpleaños</p>
+            <p className="text-xs uppercase tracking-[0.35em] text-[#8a7a6a] mb-5">Casamientos · 15 años · Cumpleaños · Cualquier evento</p>
             <h1 className="font-play text-5xl md:text-6xl leading-[1.1] mb-6">
               Tu invitación, <em>lista para compartir</em> con un link
             </h1>
@@ -155,7 +156,7 @@ export default function Landing() {
           </Aparecer>
           <div className="relative h-[540px] hidden sm:block">
             <div className="absolute left-1/2 top-0 -translate-x-[95%] rotate-[-6deg] scale-90 opacity-95"><Celular slug="boda-sobre" titulo="Ejemplo Sobre" /></div>
-            <div className="absolute left-1/2 top-4 -translate-x-[5%] rotate-[5deg]"><Celular slug="boda-moderna" titulo="Ejemplo Moderno" /></div>
+            <div className="absolute left-1/2 top-4 -translate-x-[5%] rotate-[5deg]"><Celular slug="evento-moderno" titulo="Ejemplo Moderno" /></div>
           </div>
         </div>
       </section>

@@ -1,0 +1,36 @@
+{
+  "modelo": "clasico",
+  "tipo": "xv",
+  "nombres": ["Cata"],
+  "fecha": "2027-05-15T21:00:00-03:00",
+  "colores": {
+    "primario": "#012240",
+    "claro": "#01325f",
+    "detalle": "#b8963e"
+  },
+  "iconos": "dorado",
+  "portada": {
+    "tipo": "diseno",
+    "fondo": "fondo.jpg"
+  },
+  "marcoContador": "marco.svg",
+  "frase": {
+    "texto": "Hay historias y personas que no voy a olvidar y recuerdos como este que siempre voy a guardar. Porque son parte de mi vida, es mi deseo que compartan conmigo este día tan especial."
+  },
+  "fiesta": {
+    "lugar": "Quinta Las Glicinas",
+    "direccion": "Ruta 8 km 50",
+    "desde": "21:00 hs",
+    "hasta": "05:00 hs",
+    "mapa": "https://maps.google.com/?q=Obelisco+Buenos+Aires"
+  },
+  "dressCode": { "estilo": "Elegante sport", "nota": "Evitar el color azul" },
+  "canciones": "https://forms.gle/ejemplo",
+  "confirmacion": { "link": "https://forms.gle/ejemplo" },
+  "regalo": {
+    "datos": [
+      ["Titular", "Catalina Ejemplo"],
+      ["Alias", "cata.xv.ejemplo"]
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "modelo": "clasico",
+  "tipo": "boda",
+  "nombres": ["Sofi", "Martín"],
+  "fecha": "2027-03-20T19:00:00-03:00",
+  "colores": {
+    "primario": "#878d77",
+    "oscuro": "#646958",
+    "claro": "#b1b8a2",
+    "detalle": "#d4af37",
+    "pie": "#424736"
+  },
+  "iconos": "dorado",
+  "portada": {
+    "tipo": "diseno",
+    "fondo": "fondo.jpg",
+    "encabezado": "¡Nos casamos!",
+    "marco": true
+  },
+  "frase": {
+    "texto": "Los esperamos para compartir este día tan especial para nosotros.",
+    "aclaracion": "Para crear el ambiente perfecto, hemos decidido organizar un evento exclusivo para adultos, apreciamos tu comprensión."
+  },
+  "ceremonia": {
+    "lugar": "Parroquia Nuestra Señora",
+    "direccion": "Av. Siempre Viva 742",
+    "hora": "19:00",
+    "mapa": "https://maps.google.com/?q=Obelisco+Buenos+Aires"
+  },
+  "fiesta": {
+    "lugar": "Salón Los Álamos",
+    "direccion": "Camino Real 1234",
+    "desde": "La ceremonia",
+    "hasta": "∞",
+    "mapa": "https://maps.google.com/?q=Obelisco+Buenos+Aires"
+  },
+  "dressCode": { "estilo": "Elegante" },
+  "canciones": "https://forms.gle/ejemplo",
+  "confirmacion": { "link": "https://forms.gle/ejemplo", "hasta": "1 de marzo" },
+  "regalo": {
+    "datos": [
+      ["Titular", "Sofía Ejemplo"],
+      ["Banco", "Banco Ejemplo"],
+      ["CBU", "0000000000000000000000"],
+      ["Alias", "sofi.martin.boda"]
+    ],
+    "nota": "También va a haber un cofre en el salón para dejar un sobre."
+  },
+  "compartir": {
+    "descripcion": "Entrá para ver la invitación y confirmar asistencia"
+  }
+}

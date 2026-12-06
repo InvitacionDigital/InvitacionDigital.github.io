@@ -19,6 +19,7 @@ export default {
         corm: ['Cormorant Garamond', 'serif'],
         vibes: ['Great Vibes', 'cursive'],
         jost: ['Jost', 'sans-serif'],
+        inter: ['Inter', 'sans-serif'],
       },
       // <alpha-value> permite usar opacidades (text-primary/70) con colores que vienen de variables CSS.
       colors: {

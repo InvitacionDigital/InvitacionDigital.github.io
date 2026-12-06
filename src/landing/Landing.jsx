@@ -47,10 +47,10 @@ const IconoWhatsApp = ({ className = '' }) => (
 )
 
 // Botones: mayúsculas espaciadas. El principal relleno; el secundario claro con borde fino.
-const BOTON = 'inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-xs md:text-[0.8rem] font-medium uppercase tracking-[0.2em] transition-colors'
-const BOTON_PRINCIPAL = 'bg-[#b0745f] text-white shadow-lg shadow-[#b0745f]/30 hover:bg-[#9c6451]'
-const BOTON_SECUNDARIO = 'bg-white/60 text-[#2f2925] border border-[#2f2925]/15 hover:bg-white'
-const BOTON_OSCURO = 'bg-[#2f2925] text-white shadow-lg hover:bg-black'
+const BOTON = 'inline-flex items-center justify-center gap-2 rounded-full px-10 py-[1.15rem] font-inter text-[0.78rem] font-bold uppercase tracking-[0.16em] transition-colors'
+const BOTON_PRINCIPAL = 'bg-[#b0745f] text-white shadow-[0_10px_24px_-8px_rgba(176,116,95,0.6)] hover:bg-[#9c6451]'
+const BOTON_SECUNDARIO = 'bg-transparent text-[#3d3530] border border-[#2f2925]/20 hover:bg-white/60'
+const BOTON_OSCURO = 'bg-[#2f2925] text-white shadow-[0_10px_24px_-8px_rgba(47,41,37,0.55)] hover:bg-black'
 
 // Botón de contacto (abre WhatsApp). Con ícono chiquito salvo que se pida sin.
 const BotonContacto = ({ children, claro = false, sinIcono = false, className = '' }) => (
@@ -64,12 +64,16 @@ const BotonModelos = ({ className = '' }) => (
   <a href="#modelos" className={`${BOTON} ${BOTON_PRINCIPAL} ${className}`}>Ver modelos</a>
 )
 
-// Isotipo: sobre en línea fina.
+// Isotipo: sobre en línea con adornos simétricos.
 const Logo = ({ className = '' }) => (
-  <svg viewBox="0 0 64 44" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="6" y="6" width="52" height="32" rx="3" />
-    <path d="M6.8 7.2 32 26 57.2 7.2" />
-    <path d="M7 37 26 21.5M57 37 38 21.5" strokeWidth="1.2" />
+  <svg viewBox="0 0 64 64" className={className} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="9" y="17" width="46" height="31" rx="4" />
+    <path d="M15 22.5 32 35l17-12.5" />
+    <path d="M15 43l9-7M49 43l-9-7" strokeWidth="2" />
+    <g fill="currentColor" stroke="none">
+      <circle cx="32" cy="55" r="1.7" /><circle cx="32" cy="60" r="1" />
+      <circle cx="3.5" cy="32.5" r="1.3" /><circle cx="60.5" cy="32.5" r="1.3" /><circle cx="32" cy="10.5" r="1.3" />
+    </g>
   </svg>
 )
 
@@ -78,25 +82,25 @@ const MENU = [['#modelos', 'Modelos'], ['#como-funciona', 'Cómo funciona'], ['#
 function Encabezado() {
   return (
     <header className="sticky top-0 z-30 bg-[#fdfaf7]/95 backdrop-blur border-t-4 border-t-[#b0745f] border-b border-b-[#2f2925]/10 shadow-[0_6px_24px_-18px_rgba(47,41,37,0.5)]">
-      <div className="max-w-6xl mx-auto px-6 py-3 md:py-4 grid grid-cols-[auto_1fr_auto] items-center gap-6">
-        <a href="/" aria-label="Invitaciones Digitales" className="text-[#b0745f]">
-          <Logo className="w-12 md:w-[72px]" />
+      <div className="max-w-6xl mx-auto px-6 py-2 md:py-3 grid grid-cols-[auto_1fr_auto] items-center gap-6">
+        <a href="/" aria-label="Invitaciones Digitales" className="text-[#a8806c]">
+          <Logo className="w-14 md:w-[92px]" />
         </a>
-        <nav className="hidden md:flex justify-center gap-9">
+        <nav className="hidden md:flex justify-center gap-8">
           {MENU.map(([href, texto]) => (
-            <a key={href} href={href} className="text-[0.72rem] font-medium uppercase tracking-[0.2em] text-[#2f2925]/90 hover:text-[#b0745f] transition-colors">
+            <a key={href} href={href} className="font-inter text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#2f2925] hover:text-[#b0745f] transition-colors">
               {texto}
             </a>
           ))}
         </nav>
-        <BotonContacto sinIcono className="col-start-3 !px-5 !py-3 md:!px-7 md:!py-3.5 !text-[0.68rem] md:!text-xs">Pedí la tuya</BotonContacto>
+        <BotonContacto sinIcono className="col-start-3 !px-5 !py-3 md:!px-6 md:!py-3.5 !text-[0.68rem] md:!text-[0.75rem]">Pedí la tuya</BotonContacto>
       </div>
     </header>
   )
 }
 
 const Eyebrow = ({ children, claro = false }) => (
-  <p className={`text-xs uppercase tracking-[0.3em] mb-3 ${claro ? 'text-white/60' : 'text-[#b0745f]'}`}>{children}</p>
+  <p className={`font-inter text-xs font-semibold uppercase tracking-[0.14em] mb-4 ${claro ? 'text-white/60' : 'text-[#a26a55]'}`}>{children}</p>
 )
 
 // Celular con una invitación real adentro. El iframe se dibuja a 374 px de ancho (como un

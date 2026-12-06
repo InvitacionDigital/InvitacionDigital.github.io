@@ -24,6 +24,8 @@ por defecto está en `src/comun/contacto.js` (cada invitación puede traer el su
 
 ## Cómo hacer una invitación nueva
 
+Los datos se le piden al cliente con los mensajes de [herramientas/mensajes-clientes.md](herramientas/mensajes-clientes.md).
+
 1. Crear `invitaciones/<nombre>/` (minúsculas, números y guiones; es lo que va en el link, p. ej. `sofiymartin`).
 2. Poner ahí las fotos, la música y el `invitacion.json` (copiar el de la demo del modelo elegido y editarlo).
 3. Probar: `npm run dev` y abrir `http://localhost:5173/<nombre>/`. Si falta algo, la página dice qué.

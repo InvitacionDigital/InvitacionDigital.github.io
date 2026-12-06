@@ -217,6 +217,19 @@ export default function invitaciones() {
         console.log(`  ✓ /${slug}/`)
       }
       fs.rmSync(plantillaPath)
+
+      // Landing de cada vendedor (/v/<número>/) y 404.html con la landing: así también funciona
+      // el link de un vendedor que todavía no está en vendedores.json (aunque sin vista previa).
+      const landing = fs.readFileSync(path.join(salida, 'index.html'), 'utf8')
+      fs.writeFileSync(path.join(salida, '404.html'), landing)
+      const vendedores = JSON.parse(fs.readFileSync(path.join(RAIZ, 'vendedores.json'), 'utf8'))
+      for (const numero of vendedores) {
+        if (!/^\d{8,15}$/.test(numero)) throw new Error(`vendedores.json: "${numero}" no es un número válido (solo dígitos, p. ej. "1130954373")`)
+        const dir = path.join(salida, 'v', numero)
+        fs.mkdirSync(dir, { recursive: true })
+        fs.writeFileSync(path.join(dir, 'index.html'), landing.replace(/(property="og:url" content=")[^"]*/, `$1${SITIO}/v/${numero}/`))
+        console.log(`  ✓ /v/${numero}/`)
+      }
     },
   }
 }

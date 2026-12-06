@@ -37,6 +37,17 @@ Ver [herramientas/formularios/LEEME.md](herramientas/formularios/LEEME.md) para 
 
 Las fotos se comprimen solas en el build (máx. 1600 px de ancho), se pueden subir tal cual vienen.
 
+## Vendedores
+
+Cada vendedor tiene su link: `https://invitaciondigital.github.io/v/<número>/` (p. ej. `/v/1130954373/`).
+Es la misma landing, pero todos los botones de WhatsApp van a su número. El navegador lo recuerda:
+si la visita abre una demo o vuelve más tarde a la landing, el contacto sigue siendo ese vendedor.
+Las invitaciones de clientes no cambian: usan el `vendedor` de su propio JSON.
+
+Para dar de alta un vendedor, sumar su número (solo dígitos, con código de área y sin 0 ni 15)
+a `vendedores.json` y hacer push: así su link tiene vista previa en WhatsApp. Un número que todavía
+no está en la lista también funciona, pero sin vista previa.
+
 ## Comandos
 
 ```bash

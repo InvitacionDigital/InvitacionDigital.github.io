@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import Aparecer from '../comun/Aparecer'
-import { linkWhatsApp } from '../comun/contacto'
+import { linkWhatsApp, vendedorDeLaVisita } from '../comun/contacto'
 import * as I from '../comun/Iconos'
 import { MODELOS, CATEGORIAS, urlDemo, capturaDemo } from './categorias'
 
@@ -17,6 +17,8 @@ const PRECIOS = []
 // ]
 
 const TINTA = '#2f2925'
+// WhatsApp del vendedor si se entró por su link (/v/<número>/); si no, el de siempre.
+const VENDEDOR = vendedorDeLaVisita()
 const CATEGORIAS_VISIBLES_EN_CELULAR = 3
 const [BODA, XV] = CATEGORIAS
 
@@ -54,7 +56,7 @@ const BOTON_OSCURO = 'bg-[#2f2925] text-white shadow-[0_10px_24px_-8px_rgba(47,4
 
 // Botón de contacto (abre WhatsApp). Con ícono chiquito salvo que se pida sin.
 const BotonContacto = ({ children, claro = false, sinIcono = false, className = '' }) => (
-  <a href={linkWhatsApp()} target="_blank" rel="noreferrer" className={`${BOTON} ${claro ? BOTON_SECUNDARIO : BOTON_OSCURO} ${className}`}>
+  <a href={linkWhatsApp(VENDEDOR)} target="_blank" rel="noreferrer" className={`${BOTON} ${claro ? BOTON_SECUNDARIO : BOTON_OSCURO} ${className}`}>
     {!sinIcono && <IconoWhatsApp className="w-4 h-4 opacity-70" />}
     {children}
   </a>
@@ -95,6 +97,18 @@ const Eyebrow = ({ children, claro = false }) => (
 // se ve la captura fija de la demo, así nunca aparece una pantalla vacía.
 function Celular({ src, poster, titulo, escala = 1 }) {
   const [cargado, setCargado] = useState(false)
+  // Muestra la invitación recién cuando dibujó algo; si no carga (p. ej. un error de red),
+  // queda la captura fija en vez de una pantalla en blanco.
+  const mostrarSiCargo = (iframe, intentos = 10) => {
+    let dibujo = true
+    try {
+      dibujo = iframe.contentDocument?.getElementById('root')?.childElementCount > 0
+    } catch {
+      // otro origen: no se puede revisar, se muestra igual
+    }
+    if (dibujo) setTimeout(() => setCargado(true), 300)
+    else if (intentos > 0) setTimeout(() => mostrarSiCargo(iframe, intentos - 1), 500)
+  }
   const anchoPantalla = 244 * escala - 20
   const altoPantalla = 512 * escala - 20
   const reduccion = anchoPantalla / 374
@@ -107,7 +121,7 @@ function Celular({ src, poster, titulo, escala = 1 }) {
           src={src}
           title={titulo}
           loading="lazy"
-          onLoad={() => setTimeout(() => setCargado(true), 400)}
+          onLoad={(e) => mostrarSiCargo(e.currentTarget)}
           className={`absolute top-0 left-0 border-0 origin-top-left bg-white ${cargado ? 'opacity-100' : 'opacity-0'}`}
           style={{ width: 374, height: altoPantalla / reduccion, transform: `scale(${reduccion})` }}
         />
@@ -288,7 +302,7 @@ function Pie() {
           <p className="font-inter text-[0.95rem] leading-relaxed text-white/70 mt-5 max-w-sm">
             Invitaciones personalizadas para casamientos, 15 años y cualquier celebración. Con tus fotos, tus colores y confirmación de asistencia.
           </p>
-          <a href={linkWhatsApp()} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="inline-flex mt-6 w-9 h-9 rounded-full bg-[#25d366] text-white items-center justify-center hover:scale-105 transition-transform">
+          <a href={linkWhatsApp(VENDEDOR)} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="inline-flex mt-6 w-9 h-9 rounded-full bg-[#25d366] text-white items-center justify-center hover:scale-105 transition-transform">
             <IconoWhatsApp className="w-5 h-5" />
           </a>
         </div>

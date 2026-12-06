@@ -14,3 +14,17 @@ export function normalizarWhatsApp(numero) {
 
 export const linkWhatsApp = (numero = WHATSAPP_POR_DEFECTO, texto = 'Hola, quiero consultar por una invitación digital personalizada') =>
   `https://wa.me/${normalizarWhatsApp(numero || WHATSAPP_POR_DEFECTO)}?text=${encodeURIComponent(texto)}`
+
+// Link personal de cada vendedor: /v/<número>/ (p. ej. /v/1130954373/). Muestra la landing con
+// su WhatsApp y lo recuerda en el navegador, así las demos y las visitas siguientes también lo usan.
+const CLAVE_VENDEDOR = 'vendedor'
+
+export function vendedorDeLaVisita() {
+  const m = window.location.pathname.match(/^\/v\/(\d{8,15})\/?$/)
+  try {
+    if (m) localStorage.setItem(CLAVE_VENDEDOR, m[1])
+    return m?.[1] || localStorage.getItem(CLAVE_VENDEDOR) || undefined
+  } catch {
+    return m?.[1] // sin localStorage (modo privado estricto): solo vale en esta página
+  }
+}

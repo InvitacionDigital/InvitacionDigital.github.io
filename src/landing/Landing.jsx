@@ -47,14 +47,14 @@ const IconoWhatsApp = ({ className = '' }) => (
 )
 
 // Botón de contacto: relleno, con el ícono de WhatsApp chiquito al lado del texto.
-const BotonContacto = ({ children, claro = false, className = '' }) => (
+const BotonContacto = ({ children, claro = false, sinIcono = false, className = '' }) => (
   <a
     href={linkWhatsApp()}
     target="_blank"
     rel="noreferrer"
     className={`inline-flex items-center justify-center gap-2 font-medium rounded-full px-7 py-3.5 transition-colors ${claro ? 'bg-white text-[#2f2925] shadow-md hover:bg-[#fbf6f1]' : 'bg-[#2f2925] text-white shadow-lg hover:bg-black'} ${className}`}
   >
-    <IconoWhatsApp className="w-4 h-4 opacity-70" />
+    {!sinIcono && <IconoWhatsApp className="w-4 h-4 opacity-70" />}
     {children}
   </a>
 )
@@ -135,14 +135,14 @@ function Portada() {
         <Aparecer className="text-center md:text-left">
           <Eyebrow>Invitaciones digitales</Eyebrow>
           <h1 className="font-play text-[2.5rem] md:text-[4.2rem] leading-[1.05] mb-5">
-            Tu invitación, <em className="text-[#b0745f]">en un link</em> que da gusto abrir
+            Tu invitación, <em className="text-[#b0745f] whitespace-nowrap">a un clic</em> de distancia.
           </h1>
           <p className="text-base md:text-lg text-[#5d5248] max-w-md mx-auto md:mx-0">
             Para casamientos, 15 años, cumpleaños y cualquier celebración. Con tus fotos, tu música y confirmación de asistencia.
           </p>
           <div className="hidden md:flex gap-3 mt-9">
             <BotonModelos />
-            <BotonContacto claro>Consultar</BotonContacto>
+            <BotonContacto claro sinIcono>Consultar</BotonContacto>
           </div>
         </Aparecer>
 
@@ -155,7 +155,7 @@ function Portada() {
 
         <div className="md:hidden flex flex-col items-center gap-3">
           <BotonModelos className="w-full max-w-xs" />
-          <BotonContacto claro className="w-full max-w-xs">Consultar</BotonContacto>
+          <BotonContacto claro sinIcono className="w-full max-w-xs">Consultar</BotonContacto>
         </div>
       </div>
     </section>

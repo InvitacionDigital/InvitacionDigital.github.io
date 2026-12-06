@@ -41,7 +41,7 @@ function leer(slug) {
 // Archivos de la carpeta de la invitación que el JSON referencia.
 function archivosReferenciados(cfg) {
   return [
-    cfg.portada?.fondo, cfg.portada?.foto, cfg.musica, cfg.marcoContador !== 'simple' && cfg.marcoContador,
+    cfg.portada?.fondo, cfg.portada?.foto, cfg.musica, cfg.marcoContador,
     cfg.compartir?.imagen, cfg.icono,
     ...(cfg.fotos || []), ...(cfg.galeria || []),
   ].filter(Boolean)

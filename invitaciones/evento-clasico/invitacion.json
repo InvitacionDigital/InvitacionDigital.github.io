@@ -52,6 +52,5 @@
     "foto1.jpg",
     "foto2.jpg"
   ],
-  "demo": true,
-  "marcoContador": "simple"
+  "demo": true
 }

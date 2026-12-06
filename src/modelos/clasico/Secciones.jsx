@@ -49,17 +49,12 @@ export function Frase({ frase }) {
 
 export function Contador({ cfg }) {
   const faltan = useCuentaRegresiva(cfg.fecha)
-  // marcoContador: imagen propia, o "simple" para un círculo doble del color de detalle.
-  const simple = cfg.marcoContador === 'simple'
-  const marco = simple ? null : cfg.marcoContador || '/comun/marcos/circulo.svg'
+  const marco = cfg.marcoContador || '/comun/marcos/circulo.svg'
   return (
     <div
-      className="relative w-full h-96 my-14 flex flex-col justify-center gap-8 font-pop text-primary bg-no-repeat bg-contain bg-center"
-      style={marco ? { backgroundImage: `url("${marco}")` } : undefined}
+      className="w-full h-96 my-14 flex flex-col justify-center gap-8 font-pop text-primary bg-no-repeat bg-contain bg-center"
+      style={{ backgroundImage: `url("${marco}")` }}
     >
-      {simple && (
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full border-4 border-double border-golden pointer-events-none" />
-      )}
       {faltan ? (
         <>
           <h2 className="font-semibold text-6xl text-center font-dance">Faltan</h2>

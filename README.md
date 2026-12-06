@@ -67,7 +67,7 @@ como opcionales no aparecen si no están en el JSON.
 | `portada.colorTexto` / `colorFecha` | no | Para ajustar contraste sobre el fondo |
 | `musica` | no | `"cancion.mp3"`. Clásico pregunta "¿Ingresar con música?"; Moderno muestra un botón flotante; Sobre la arranca al abrir el sobre |
 | `frase` | no | `{ "texto": "...", "aclaracion": "texto chico opcional" }` |
-| `marcoContador` | no | Clásico: imagen alrededor de la cuenta regresiva (por defecto, el hexágono con hojas) o `"simple"` para un círculo del color de detalle |
+| `marcoContador` | no | Clásico: imagen alrededor de la cuenta regresiva (por defecto, el hexágono con hojas) |
 | `ceremonia` | no | `{ "lugar", "direccion", "hora": "19:00", "mapa": "link de Google Maps" }` |
 | `fiesta` | sí | `{ "lugar", "direccion", "desde", "hasta", "mapa" }` (`desde`/`hasta` o `hora`) |
 | `fotos` | no | `["foto1.jpg", ...]`. Clásico: la 1.ª después de la fiesta, la 2.ª después del dress code, el resto antes del regalo. Moderno: collage. Sobre: polaroids |

@@ -138,7 +138,7 @@ function Portada() {
             Tu invitación, <em className="text-[#b0745f] whitespace-nowrap">a un clic</em> de distancia.
           </h1>
           <p className="text-base md:text-lg text-[#5d5248] max-w-md mx-auto md:mx-0">
-            Para casamientos, 15 años, cumpleaños y cualquier celebración. Con tus fotos, tu música y confirmación de asistencia.
+            Invitaciones personalizadas para casamientos, 15 años, cumpleaños y cualquier celebración. Con tus fotos, tus colores y confirmación de asistencia.
           </p>
           <div className="hidden md:flex gap-3 mt-9">
             <BotonModelos />

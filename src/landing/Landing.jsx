@@ -2,9 +2,10 @@ import React, { useState } from 'react'
 import Aparecer from '../comun/Aparecer'
 import { linkWhatsApp } from '../comun/contacto'
 import * as I from '../comun/Iconos'
+import { MODELOS, CATEGORIAS, urlDemo, capturaDemo } from './categorias'
 
-// Landing de venta: portada, categorías con demos en vivo, cómo llega por WhatsApp,
-// confirmaciones en planilla, cómo funciona, qué incluye y preguntas frecuentes.
+// Landing de venta: portada, categorías con demos, cómo se ve el link, cómo funciona,
+// qué incluye y preguntas frecuentes.
 // Para mostrar precios, completar PRECIOS (si queda vacío la sección no aparece).
 
 const PRECIOS = []
@@ -16,35 +17,11 @@ const PRECIOS = []
 // ]
 
 const TINTA = '#2f2925'
-
-const MODELOS = [
-  { id: 'clasico', nombre: 'Clásico', descripcion: 'Tarjetas con detalles dorados, íconos animados y la portada con el diseño que elijas.' },
-  { id: 'moderno', nombre: 'Moderno', descripcion: 'Tu foto a pantalla completa, tipografía elegante, itinerario del día y collage de fotos.' },
-  { id: 'sobre', nombre: 'Sobre', descripcion: 'Se abre como un sobre con sello de cera y sigue en estilo papelería fina.' },
-]
-
-// Casamiento y 15 tienen demos propias; el resto usa las demos de evento con el título cambiado.
-const CATEGORIAS = [
-  { id: 'boda', nombre: 'Casamientos', demo: (m) => ({ clasico: 'boda-clasica', moderno: 'boda-moderna', sobre: 'boda-sobre' })[m] },
-  { id: 'xv', nombre: '15 años', demo: (m) => `xv-${m}` },
-  { id: 'cumple', nombre: 'Cumpleaños', titulo: 'Los 30 de Juli', sub: 'Vení a festejar' },
-  { id: 'bautismo', nombre: 'Bautismos', titulo: 'Bautismo de Benja', sub: 'Te invitamos al' },
-  { id: 'comunion', nombre: 'Comuniones', titulo: 'Comunión de Sofi', sub: 'Te invitamos a la' },
-  { id: 'baby', nombre: 'Baby shower', titulo: 'Baby Shower', sub: 'Te invitamos al' },
-  { id: 'aniversario', nombre: 'Aniversarios', titulo: 'Nuestros 25 años', sub: 'Celebramos' },
-  { id: 'egresados', nombre: 'Egresados', titulo: 'Egresados 2027', sub: 'Fiesta de' },
-  { id: 'evento', nombre: 'Otros eventos', titulo: 'Tu Evento', sub: 'Te invitamos a' },
-]
 const CATEGORIAS_VISIBLES_EN_CELULAR = 3
-
-function urlDemo(categoria, modelo) {
-  if (categoria.demo) return `/${categoria.demo(modelo)}/`
-  const params = new URLSearchParams({ titulo: categoria.titulo, sub: categoria.sub })
-  return `/evento-${modelo}/?${params}`
-}
+const [BODA, XV] = CATEGORIAS
 
 const INCLUYE = [
-  [I.Calendario, 'Confirmación de asistencia', 'Las respuestas quedan solas en una planilla.'],
+  [I.Calendario, 'Confirmación de asistencia', 'Tus invitados completan un formulario y vos ves todas las respuestas en una planilla.'],
   [I.Ubicacion, 'Ubicación con un toque', 'Botón “Cómo llegar” que abre Google Maps.'],
   [I.Reloj, 'Cuenta regresiva', 'Los días, horas y minutos que faltan.'],
   [I.Nota, 'Música y playlist', 'Tu canción de fondo y sugerencias de temas.'],
@@ -53,7 +30,8 @@ const INCLUYE = [
 ]
 
 const PREGUNTAS = [
-  ['¿Cómo veo quién confirmó?', 'Tus invitados completan un formulario desde la invitación y cada respuesta se guarda en una planilla de Google que compartimos con vos. La ves desde el celular o la compu, y se puede descargar como Excel.'],
+  ['¿Cómo confirman la asistencia?', 'Desde la invitación tocan “Confirmar asistencia” y se abre un formulario de Google: nombre, si van, un contacto, restricciones alimentarias y un mensaje para ustedes. Cada respuesta queda registrada en una planilla de Google que compartimos con vos, así ves quién confirmó desde el celular o la compu (y la podés descargar como Excel).'],
+  ['¿Y las canciones?', 'Si querés, sumamos un botón para que los invitados sugieran temas para la fiesta. Las sugerencias quedan en la misma planilla.'],
   ['¿Cómo la comparto?', 'Te damos un link propio para mandar por WhatsApp, Instagram o donde quieras. Al pegarlo se ve una tarjeta con los nombres y la fecha.'],
   ['¿Sirve para otros eventos?', 'Sí: cumpleaños, bautismos, comuniones, baby showers, aniversarios, egresos o lo que quieras celebrar.'],
   ['¿Qué tengo que mandar?', 'Los datos del evento (fecha, horarios, lugares), las fotos que quieras usar, los colores y, si querés, la canción y los datos para regalos. Te pasamos una lista por WhatsApp.'],
@@ -68,15 +46,22 @@ const IconoWhatsApp = ({ className = '' }) => (
   </svg>
 )
 
-const BotonWhatsApp = ({ children, className = '' }) => (
+// Botón de contacto: relleno, con el ícono de WhatsApp chiquito al lado del texto.
+const BotonContacto = ({ children, claro = false, className = '' }) => (
   <a
     href={linkWhatsApp()}
     target="_blank"
     rel="noreferrer"
-    className={`inline-flex items-center justify-center gap-3 bg-[#25d366] hover:bg-[#1ebe5a] text-white font-medium rounded-full px-7 py-4 shadow-lg shadow-[#25d366]/30 transition-colors ${className}`}
+    className={`inline-flex items-center justify-center gap-2 font-medium rounded-full px-7 py-3.5 transition-colors ${claro ? 'bg-white text-[#2f2925] shadow-md hover:bg-[#fbf6f1]' : 'bg-[#2f2925] text-white shadow-lg hover:bg-black'} ${className}`}
   >
-    <IconoWhatsApp className="w-6 h-6" />
+    <IconoWhatsApp className="w-4 h-4 opacity-70" />
     {children}
+  </a>
+)
+
+const BotonModelos = ({ className = '' }) => (
+  <a href="#modelos" className={`inline-flex items-center justify-center font-medium rounded-full px-7 py-3.5 bg-[#b0745f] text-white shadow-lg shadow-[#b0745f]/25 hover:bg-[#9c6451] transition-colors ${className}`}>
+    Ver modelos
   </a>
 )
 
@@ -85,22 +70,35 @@ const Eyebrow = ({ children, claro = false }) => (
 )
 
 // Celular con una invitación real adentro. El iframe se dibuja a 374 px de ancho (como un
-// celular de verdad) y se achica para llenar exactamente la pantalla del dibujo.
-function Celular({ src, titulo, escala = 1 }) {
+// celular de verdad) y se achica para llenar exactamente la pantalla del dibujo. Mientras carga
+// se ve la captura fija de la demo, así nunca aparece una pantalla vacía.
+function Celular({ src, poster, titulo, escala = 1 }) {
+  const [cargado, setCargado] = useState(false)
   const anchoPantalla = 244 * escala - 20
   const altoPantalla = 512 * escala - 20
   const reduccion = anchoPantalla / 374
   return (
     <div className="mx-auto rounded-[2.6rem] bg-neutral-900 p-[10px] shadow-2xl ring-1 ring-black/10" style={{ width: 244 * escala, height: 512 * escala }}>
-      <div className="relative w-full h-full rounded-[2rem] overflow-hidden bg-white">
+      <div className="relative w-full h-full rounded-[2rem] overflow-hidden bg-[#f6f2ec]">
+        <img src={poster} alt="" className="absolute inset-0 w-full h-full object-cover object-top" onError={(e) => { e.currentTarget.style.display = 'none' }} />
         <iframe
           src={src}
           title={titulo}
           loading="lazy"
-          className="absolute top-0 left-0 border-0 origin-top-left"
+          onLoad={() => setTimeout(() => setCargado(true), 400)}
+          className={`absolute top-0 left-0 border-0 origin-top-left transition-opacity duration-500 ${cargado ? 'opacity-100' : 'opacity-0'}`}
           style={{ width: 374, height: altoPantalla / reduccion, transform: `scale(${reduccion})` }}
         />
       </div>
+    </div>
+  )
+}
+
+// Celular con la captura fija de una demo (sin scroll ni carga): para la portada.
+function Captura({ src, alt, className = '' }) {
+  return (
+    <div className={`rounded-[2rem] md:rounded-[2.6rem] bg-neutral-900 p-[6px] md:p-[9px] shadow-2xl ring-1 ring-black/10 ${className}`}>
+      <img src={src} alt={alt} className="block w-full aspect-[375/812] object-cover object-top rounded-[1.6rem] md:rounded-[2.1rem] bg-[#f6f2ec]" />
     </div>
   )
 }
@@ -130,43 +128,48 @@ function MensajeWhatsApp({ chico = false }) {
 
 function Portada() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#f6ebe1] via-[#fbf6f1] to-white px-6 pt-28 pb-16 md:pt-36 md:pb-24">
-      <div className="absolute -top-32 -right-24 w-[420px] h-[420px] rounded-full bg-[#f1d6c7] blur-3xl opacity-60" />
-      <div className="absolute top-1/2 -left-40 w-[360px] h-[360px] rounded-full bg-[#e3ead9] blur-3xl opacity-70" />
-      <div className="relative max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-14 items-center">
+    <section className="relative overflow-hidden bg-[#f6ebe1] px-6 pt-24 pb-12 md:pt-28 md:pb-16">
+      <div className="absolute -top-40 -right-32 w-[520px] h-[520px] rounded-full bg-[#ecc9b6] blur-3xl opacity-50" />
+      <div className="absolute -bottom-40 -left-40 w-[420px] h-[420px] rounded-full bg-[#fbf6f1] blur-3xl" />
+      <div className="relative max-w-6xl mx-auto grid md:grid-cols-[1fr_1.15fr] gap-8 md:gap-6 items-center">
         <Aparecer className="text-center md:text-left">
-          <Eyebrow>Casamientos · 15 años · Cumpleaños · Y más</Eyebrow>
-          <h1 className="font-play text-[2.7rem] md:text-6xl leading-[1.08] mb-6">
-            Invitaciones digitales <em className="text-[#b0745f]">que enamoran</em>
+          <Eyebrow>Invitaciones digitales</Eyebrow>
+          <h1 className="font-play text-[2.5rem] md:text-[4.2rem] leading-[1.05] mb-5">
+            Tu invitación, <em className="text-[#b0745f]">en un link</em> que da gusto abrir
           </h1>
-          <p className="text-lg text-[#5d5248] mb-8 max-w-md mx-auto md:mx-0">
-            Con tus fotos y tus colores. Se comparte con un link por WhatsApp y las confirmaciones te quedan anotadas en una planilla.
+          <p className="text-base md:text-lg text-[#5d5248] max-w-md mx-auto md:mx-0">
+            Para casamientos, 15 años, cumpleaños y cualquier celebración. Con tus fotos, tu música y confirmación de asistencia.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 items-center justify-center md:justify-start">
-            <BotonWhatsApp>Pedí la tuya</BotonWhatsApp>
-            <a href="#modelos" className="font-medium px-6 py-4 hover:text-[#b0745f]">Ver modelos ↓</a>
+          <div className="hidden md:flex gap-3 mt-9">
+            <BotonModelos />
+            <BotonContacto claro>Consultar</BotonContacto>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 justify-center md:justify-start text-sm text-[#5d5248]">
-            {['Link para WhatsApp', 'Confirmaciones en planilla', 'Música y fotos'].map((t) => (
-              <li key={t} className="flex items-center gap-1.5"><span className="text-[#25d366]">✓</span>{t}</li>
-            ))}
-          </ul>
         </Aparecer>
 
-        {/* Dos celulares con invitaciones de ejemplo y un mensaje de WhatsApp flotando */}
-        <div className="relative h-[430px] md:h-[560px] max-w-[420px] w-full mx-auto">
-          <div className="absolute left-0 md:left-2 top-6 -rotate-6 origin-bottom">
-            <Celular src="/boda-clasica/" titulo="Ejemplo de casamiento" escala={0.82} />
-          </div>
-          <div className="absolute right-0 md:right-2 top-0 rotate-[5deg] origin-bottom">
-            <Celular src="/xv-clasico/" titulo="Ejemplo de 15 años" escala={0.82} />
-          </div>
-          <div className="absolute left-1/2 -translate-x-1/2 bottom-0 md:-bottom-4 z-10 rotate-[-2deg]">
-            <MensajeWhatsApp chico />
-          </div>
+        {/* Tres demos en abanico: capturas fijas, cargan al instante */}
+        <div className="relative h-[330px] md:h-[540px] w-full max-w-[360px] md:max-w-[560px] mx-auto">
+          <Captura src={capturaDemo(XV, 'clasico')} alt="Ejemplo de invitación de 15 años" className="absolute left-0 top-8 md:top-14 w-[132px] md:w-[210px] -rotate-[8deg]" />
+          <Captura src={capturaDemo(BODA, 'moderno')} alt="Ejemplo de invitación moderna" className="absolute right-0 top-8 md:top-14 w-[132px] md:w-[210px] rotate-[8deg]" />
+          <Captura src={capturaDemo(BODA, 'clasico')} alt="Ejemplo de invitación de casamiento" className="absolute left-1/2 -translate-x-1/2 top-0 w-[150px] md:w-[250px] z-10" />
+        </div>
+
+        <div className="md:hidden flex flex-col items-center gap-3">
+          <BotonModelos className="w-full max-w-xs" />
+          <BotonContacto claro className="w-full max-w-xs">Consultar</BotonContacto>
         </div>
       </div>
     </section>
+  )
+}
+
+// Franja con los tipos de evento.
+function Eventos() {
+  return (
+    <div className="bg-[#2f2925] text-[#f1d6c7] px-6 py-5">
+      <p className="max-w-5xl mx-auto text-center font-play italic text-base md:text-xl leading-relaxed">
+        {CATEGORIAS.slice(0, -1).map((c) => c.nombre).join(' · ')} · y más
+      </p>
+    </div>
   )
 }
 
@@ -203,7 +206,7 @@ function Modelos() {
       <div className="grid md:grid-cols-3 gap-14 md:gap-8 max-w-5xl mx-auto">
         {MODELOS.map((m) => (
           <Aparecer key={m.id} className="text-center">
-            <Celular key={`${m.id}-${categoria.id}`} src={urlDemo(categoria, m.id)} titulo={`Modelo ${m.nombre}`} />
+            <Celular key={`${m.id}-${categoria.id}`} src={urlDemo(categoria, m.id)} poster={capturaDemo(categoria, m.id)} titulo={`Modelo ${m.nombre}`} />
             <h3 className="font-play text-2xl mt-8 mb-2">{m.nombre}</h3>
             <p className="text-sm text-[#5d5248] max-w-xs mx-auto mb-4">{m.descripcion}</p>
             <a href={urlDemo(categoria, m.id)} target="_blank" rel="noreferrer" className="text-sm font-medium text-[#b0745f] hover:underline">
@@ -240,70 +243,6 @@ function ComoLlega() {
   )
 }
 
-const RESPUESTAS = [
-  ['Laura Gómez', 'Sí', '2', 'Vegetariana'],
-  ['Familia Pérez', 'Sí', '4', '—'],
-  ['Martín Ruiz', 'No', '—', '¡Felicidades!'],
-  ['Ana y Juan', 'Sí', '2', 'Sin TACC'],
-  ['Caro López', 'Sí', '1', '—'],
-]
-
-function Confirmaciones() {
-  return (
-    <section className="px-6 py-20 md:py-24 bg-[#fbf6f1]">
-      <div className="max-w-5xl mx-auto">
-        <Aparecer className="text-center max-w-2xl mx-auto mb-12">
-          <Eyebrow>Sin perseguir a nadie</Eyebrow>
-          <h2 className="font-play text-4xl md:text-5xl mb-5">Las confirmaciones, <em>en una planilla</em></h2>
-          <p className="text-[#5d5248]">
-            Tus invitados tocan “Confirmar asistencia”, completan un formulario simple y la respuesta queda guardada sola en una planilla de Google que compartimos con vos. Ves en todo momento quién viene, cuántos son y si tienen alguna restricción alimentaria. También la podés descargar como Excel.
-          </p>
-        </Aparecer>
-        <div className="grid md:grid-cols-[0.8fr_1.2fr] gap-8 items-center">
-          <Aparecer className="bg-white rounded-3xl shadow-xl p-6 max-w-sm mx-auto w-full">
-            <p className="text-xs uppercase tracking-[0.2em] text-[#b0745f] mb-1">Formulario</p>
-            <p className="font-play text-xl mb-5">Confirmación de asistencia</p>
-            {[['Nombre y apellido', 'Laura Gómez'], ['¿Vas a venir?', 'Sí, ¡ahí estaré!'], ['¿Cuántos son?', '2'], ['Restricción alimentaria', 'Vegetariana']].map(([p, r]) => (
-              <div key={p} className="mb-4">
-                <p className="text-xs text-[#5d5248] mb-1">{p}</p>
-                <p className="border-b border-[#2f2925]/20 pb-1 text-sm">{r}</p>
-              </div>
-            ))}
-            <div className="mt-6 bg-[#2f2925] text-white text-center text-sm rounded-full py-3">Enviar</div>
-          </Aparecer>
-          <Aparecer className="bg-white rounded-2xl shadow-xl overflow-hidden">
-            <div className="flex items-center gap-2 px-4 py-3 bg-[#0f9d58] text-white text-sm">
-              <span className="w-5 h-5 rounded bg-white/90 text-[#0f9d58] text-[10px] font-bold flex items-center justify-center">▦</span>
-              Confirmaciones · Boda Sofi y Martín
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="bg-[#f1f3f4] text-left text-[#5d5248]">
-                    {['Nombre', 'Asiste', 'Personas', 'Comentario'].map((h) => <th key={h} className="px-4 py-2 font-medium whitespace-nowrap">{h}</th>)}
-                  </tr>
-                </thead>
-                <tbody>
-                  {RESPUESTAS.map((fila) => (
-                    <tr key={fila[0]} className="border-t border-[#e8eaed]">
-                      {fila.map((c, i) => (
-                        <td key={i} className={`px-4 py-2 whitespace-nowrap ${i === 1 ? (c === 'Sí' ? 'text-[#0f9d58] font-medium' : 'text-[#b3261e] font-medium') : ''}`}>{c}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="px-4 py-3 bg-[#f8f9fa] text-sm text-[#5d5248] border-t border-[#e8eaed]">
-              Confirmados: <strong className="text-[#2f2925]">9 personas</strong> · se actualiza solo
-            </div>
-          </Aparecer>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function Paso({ n, titulo, texto }) {
   return (
     <Aparecer className="text-center">
@@ -320,16 +259,17 @@ export default function Landing() {
       <header className="absolute top-0 inset-x-0 z-20">
         <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
           <p className="font-play italic text-xl">Invitaciones Digitales</p>
-          <a href={linkWhatsApp()} target="_blank" rel="noreferrer" aria-label="Escribinos por WhatsApp" className="w-11 h-11 rounded-full bg-[#25d366] text-white flex items-center justify-center shadow-md hover:bg-[#1ebe5a]">
-            <IconoWhatsApp className="w-6 h-6" />
+          <a href={linkWhatsApp()} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium rounded-full px-4 py-2 bg-white/70 hover:bg-white transition-colors">
+            <IconoWhatsApp className="w-4 h-4 opacity-70" />
+            Consultas
           </a>
         </div>
       </header>
 
       <Portada />
+      <Eventos />
       <Modelos />
       <ComoLlega />
-      <Confirmaciones />
 
       <section className="px-6 py-20 md:py-24">
         <Aparecer className="text-center mb-14">
@@ -399,7 +339,7 @@ export default function Landing() {
         <Aparecer>
           <h2 className="font-play text-4xl md:text-5xl mb-5">¿Armamos <em>la tuya</em>?</h2>
           <p className="text-[#5d5248] mb-10">Escribinos y te contamos todo, sin compromiso.</p>
-          <BotonWhatsApp>Escribir por WhatsApp</BotonWhatsApp>
+          <BotonContacto>Escribinos</BotonContacto>
         </Aparecer>
       </section>
 

@@ -1,7 +1,10 @@
-// Reemplaza dist/<slug>/og.jpg por una captura de la portada real (vista /<slug>/#og),
-// así la vista previa de WhatsApp muestra los nombres y la fecha con la tipografía de la invitación.
-// Se corre después de "vite build". Si no hay Chrome, quedan las og.jpg que generó el plugin.
-// Las invitaciones con "compartir.imagen" en el JSON usan esa imagen y no se capturan.
+// Capturas con Chrome headless, después de "vite build":
+//  - dist/<slug>/og.jpg: la portada real (vista /<slug>/#og), así la vista previa de WhatsApp
+//    muestra los nombres y la fecha con la tipografía de la invitación. Si no hay Chrome, quedan
+//    las og.jpg que generó el plugin. Las que tienen "compartir.imagen" en el JSON no se capturan.
+//  - dist/og-landing.jpg: la portada de la landing.
+//  - dist/capturas/*.jpg: cada demo de cada categoría como se ve en un celular. La landing las
+//    muestra como imágenes fijas y de fondo mientras cargan las demos navegables.
 
 import fs from 'node:fs'
 import os from 'node:os'
@@ -11,6 +14,7 @@ import { promisify } from 'node:util'
 import { preview } from 'vite'
 import sharp from 'sharp'
 import { listarSlugs } from '../plugin/invitaciones.js'
+import { CATEGORIAS, MODELOS, urlDemo, capturaDemo } from '../src/landing/categorias.js'
 
 function buscarChrome() {
   if (process.env.CHROME_PATH) return process.env.CHROME_PATH
@@ -34,37 +38,58 @@ const servidor = await preview({ preview: { port: 4321 }, logLevel: 'silent' })
 const base = servidor.resolvedUrls.local[0]
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'og-'))
 
-async function capturar(url, destino) {
-  const captura = path.join(tmp, 'captura.png')
+let corrida = 0
+
+// ancho x alto es la ventana en px CSS; con escala 2 la captura sale al doble (pantalla retina).
+async function capturar(url, destino, { ancho = 1200, alto = 630, escala = 1, salida = [1200, 630], calidad = 85 } = {}) {
+  const n = corrida++
+  const captura = path.join(tmp, `captura-${n}.png`)
   // Asíncrono: el servidor de preview corre en este mismo proceso y tiene que poder responder.
   await promisify(execFile)(chrome, [
     '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-sandbox',
-    `--user-data-dir=${path.join(tmp, 'perfil')}`,
-    '--window-size=1200,630', '--virtual-time-budget=8000',
+    `--user-data-dir=${path.join(tmp, `perfil-${n}`)}`,
+    `--window-size=${ancho},${alto}`, `--force-device-scale-factor=${escala}`, '--virtual-time-budget=8000',
     `--screenshot=${captura}`, url,
   ], { timeout: 60000 })
-  await sharp(captura).resize(1200, 630).jpeg({ quality: 85 }).toFile(destino)
+  fs.mkdirSync(path.dirname(destino), { recursive: true })
+  await sharp(captura).resize(...salida, { position: 'top' }).jpeg({ quality: calidad, mozjpeg: true }).toFile(destino)
+}
+
+// Corre las tareas de a "cuantas" a la vez.
+async function enParalelo(tareas, cuantas = 4) {
+  const pendientes = [...tareas]
+  await Promise.all(Array.from({ length: cuantas }, async () => {
+    while (pendientes.length) await pendientes.shift()()
+  }))
+}
+
+async function intentar(nombre, fn) {
+  try {
+    await fn()
+    console.log(`  ✓ ${nombre}`)
+  } catch (e) {
+    console.warn(`  ! ${nombre}: falló la captura (${e.message.split('\n')[0]})`)
+  }
+}
+
+const tareas = []
+for (const slug of listarSlugs()) {
+  const cfg = JSON.parse(fs.readFileSync(path.join('invitaciones', slug, 'invitacion.json'), 'utf8'))
+  if (cfg.compartir?.imagen) continue
+  tareas.push(() => intentar(`og.jpg /${slug}/`, () => capturar(`${base}${slug}/#og`, path.join('dist', slug, 'og.jpg'))))
+}
+for (const categoria of CATEGORIAS) {
+  for (const modelo of MODELOS) {
+    const destino = path.join('dist', capturaDemo(categoria, modelo.id))
+    const url = `${base}${urlDemo(categoria, modelo.id).slice(1)}`
+    tareas.push(() => intentar(destino.slice(5), () => capturar(url, destino, { ancho: 375, alto: 812, escala: 2, salida: [600, 1300], calidad: 78 })))
+  }
 }
 
 try {
-  for (const slug of listarSlugs()) {
-    const cfg = JSON.parse(fs.readFileSync(path.join('invitaciones', slug, 'invitacion.json'), 'utf8'))
-    if (cfg.compartir?.imagen) continue
-    try {
-      await capturar(`${base}${slug}/#og`, path.join('dist', slug, 'og.jpg'))
-    } catch (e) {
-      console.warn(`  ! og.jpg /${slug}/: falló la captura (${e.message.split('\n')[0]}); queda la imagen sin captura`)
-      continue
-    }
-    console.log(`  ✓ og.jpg /${slug}/`)
-  }
-  // Imagen para compartir la landing: su portada tal cual.
-  try {
-    await capturar(base, path.join('dist', 'og-landing.jpg'))
-    console.log('  ✓ og-landing.jpg')
-  } catch (e) {
-    console.warn(`  ! og-landing.jpg: falló la captura (${e.message.split('\n')[0]})`)
-  }
+  await enParalelo(tareas)
+  // Al final, porque la portada de la landing usa las capturas de las demos.
+  await intentar('og-landing.jpg', () => capturar(base, path.join('dist', 'og-landing.jpg')))
 } finally {
   servidor.httpServer.close()
   fs.rmSync(tmp, { recursive: true, force: true })

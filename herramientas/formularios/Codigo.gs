@@ -6,7 +6,7 @@
  * `npm run formularios -- <invitación> [mail del cliente]` le manda los datos y recibe los links.
  *
  * Crea:
- *  - Formulario "Confirmación de asistencia" (nombre, si va, cuántos, restricciones, mensaje).
+ *  - Formulario "¿Venís?" (nombre, si va, contacto, restricción alimenticia, mensaje).
  *  - Formulario "Canciones" (canción y artista, nombre).
  *  - Planilla "Invitados · <título>" con las respuestas de los dos, en pestañas separadas.
  *  - Si viene el mail del cliente, le comparte la planilla.
@@ -39,24 +39,34 @@ function crearFormularios(datos) {
 
   const planilla = SpreadsheetApp.create(`Invitados · ${titulo}`)
 
-  const asistencia = FormApp.create(`Confirmación de asistencia · ${titulo}`)
+  // Mismas preguntas que los formularios que se venían armando a mano.
+  const plural = datos.tipo === 'boda' || datos.tipo === 'evento'
+  const evento = { boda: 'nuestro casamiento', xv: 'mis 15', cumple: 'mi cumple' }[datos.tipo] || 'la fiesta'
+  const asistencia = FormApp.create(`¿Venís? · ${titulo}`)
   asistencia
-    .setDescription(`${titulo}${fecha}\n¡Contanos si venís!`)
+    .setTitle('¿Venís?')
+    .setDescription(plural
+      ? `${titulo}${fecha}\nEsperamos que puedas acompañarnos en este momento tan especial.`
+      : `${titulo}${fecha}\nEspero que puedas acompañarme en este momento tan especial.`)
     .setConfirmationMessage('¡Gracias por confirmar! 💌')
     .setShowLinkToRespondAgain(false)
     .setAllowResponseEdits(false)
   asistencia.addTextItem().setTitle('Nombre y apellido').setRequired(true)
   asistencia.addMultipleChoiceItem()
-    .setTitle('¿Vas a venir?')
-    .setChoiceValues(['Sí, ¡ahí estaré!', 'No voy a poder'])
+    .setTitle(`¿Venís a ${evento}?`)
+    .setChoiceValues(['Yendo 🚀', 'No voy a poder asistir 🙁'])
     .setRequired(true)
   asistencia.addTextItem()
-    .setTitle('¿Cuántas personas son, contándote?')
-    .setValidation(FormApp.createTextValidation().requireNumberGreaterThan(0).build())
-  asistencia.addTextItem()
-    .setTitle('¿Alguna restricción alimentaria?')
-    .setHelpText('Vegetariano, vegano, celíaco, alergias…')
-  asistencia.addParagraphTextItem().setTitle('¿Querés dejar un mensaje?')
+    .setTitle('Contacto')
+    .setHelpText(`${plural ? 'Dejanos' : 'Dejame'} un número de WhatsApp o mail por si ${plural ? 'necesitamos' : 'necesito'} consultarte o avisarte algo del evento.`)
+  asistencia.addCheckboxItem()
+    .setTitle('Restricción alimenticia')
+    .setHelpText('Seleccioná si tenés alguna restricción alimentaria. Haremos lo posible para sumar al menú una opción apta para vos.')
+    .setChoiceValues(['Como sin TACC 🚫🌾', 'Soy vegetariano/a 🥑', 'Soy vegano/a 🌱', 'Como sin sal 🚫🧂', 'Como sin azúcar 🚫🍭'])
+    .showOtherOption(true)
+  asistencia.addParagraphTextItem()
+    .setTitle(plural ? 'Mensaje' : 'Mensaje para mí')
+    .setHelpText(`Si necesitás hacer${plural ? 'nos' : 'me'} alguna consulta o querés dejar un mensaje, este es el lugar.`)
   asistencia.setDestination(FormApp.DestinationType.SPREADSHEET, planilla.getId())
 
   let canciones = null
@@ -123,5 +133,5 @@ function responder(objeto) {
 // Para probar desde el editor de Apps Script (botón "Ejecutar"): crea formularios de prueba
 // y muestra los links en el registro. Borrarlos después desde Drive.
 function probar() {
-  Logger.log(JSON.stringify(crearFormularios({ titulo: 'Prueba', fecha: '01/01/2030' }), null, 2))
+  Logger.log(JSON.stringify(crearFormularios({ titulo: 'Prueba', fecha: '01/01/2030', tipo: 'boda' }), null, 2))
 }

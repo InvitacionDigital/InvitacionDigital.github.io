@@ -48,7 +48,7 @@ console.log(`Creando formularios para "${titulo}"…`)
 const respuesta = await fetch(env.FORMULARIOS_URL, {
   method: 'POST',
   headers: { 'Content-Type': 'text/plain' }, // Apps Script no acepta application/json sin CORS
-  body: JSON.stringify({ clave: env.FORMULARIOS_CLAVE, titulo, fecha: fechaCorta(cfg.fecha), emailCliente, conCanciones: true }),
+  body: JSON.stringify({ clave: env.FORMULARIOS_CLAVE, titulo, tipo: cfg.tipo, fecha: fechaCorta(cfg.fecha), emailCliente, conCanciones: true }),
   redirect: 'follow',
 })
 const texto = await respuesta.text()

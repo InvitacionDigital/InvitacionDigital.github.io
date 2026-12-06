@@ -42,8 +42,9 @@ Si más adelante se cambia `Codigo.gs`, hay que volver a pegarlo y hacer
 
 ## Qué preguntan los formularios
 
-- **Confirmación de asistencia:** nombre y apellido, ¿vas a venir?, cuántas personas son,
-  restricción alimentaria, mensaje.
+- **¿Venís?** (confirmación): nombre y apellido, si viene (Yendo 🚀 / No voy a poder asistir 🙁),
+  contacto, restricción alimenticia (sin TACC, vegetariano, vegano, sin sal, sin azúcar u otra)
+  y mensaje. Es igual a los que se venían armando a mano; habla en plural en bodas y eventos.
 - **Canciones:** canción y artista, nombre.
 
 Se pueden cambiar las preguntas en `Codigo.gs` (función `crearFormularios`) o a mano en cada

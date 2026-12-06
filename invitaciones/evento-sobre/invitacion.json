@@ -42,15 +42,16 @@
   },
   "modelo": "sobre",
   "colores": {
-    "primario": "#3b5b8c",
-    "claro": "#d6e2f0",
-    "detalle": "#6b8cbf",
-    "pie": "#26406a"
+    "primario": "#6b5a45",
+    "claro": "#e6dccb",
+    "detalle": "#b08d57",
+    "pie": "#3f3426"
   },
   "fotos": [
     "foto1.jpg",
     "foto2.jpg",
     "foto3.jpg",
     "foto4.jpg"
-  ]
+  ],
+  "demo": true
 }

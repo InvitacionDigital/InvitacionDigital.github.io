@@ -15,7 +15,10 @@ Las demos tienen datos inventados y fotos genéricas sin caras (anillos, flores,
 decoración), libres de [Unsplash](https://unsplash.com/license).
 En el modelo Sobre, `/<slug>/#abierto` muestra la invitación sin el sobre.
 
-La landing muestra las demos dentro de celulares. Los precios se cargan en `PRECIOS`, al
+La landing muestra las demos dentro de celulares, por categoría. Casamientos y 15 tienen demos
+propias; el resto de las categorías (cumpleaños, bautismos, etc., en `CATEGORIAS` de
+`Landing.jsx`) usa las demos de evento con otro título: en las invitaciones con `"demo": true`,
+`?titulo=...&sub=...` en el link cambia el título y el subtítulo. Los precios se cargan en `PRECIOS`, al
 principio de `src/landing/Landing.jsx` (vacío = la sección no aparece). El número de WhatsApp
 por defecto está en `src/comun/contacto.js` (cada invitación puede traer el suyo en `vendedor`).
 
@@ -25,6 +28,10 @@ por defecto está en `src/comun/contacto.js` (cada invitación puede traer el su
 2. Poner ahí las fotos, la música y el `invitacion.json` (copiar el de la demo del modelo elegido y editarlo).
 3. Probar: `npm run dev` y abrir `http://localhost:5173/<nombre>/`. Si falta algo, la página dice qué.
 4. Hacer push a `main`: la Action arma el sitio y lo publica en un par de minutos.
+
+Los formularios de confirmación y canciones (Google Forms + planilla) se crean con
+`npm run formularios -- <nombre> [mail-del-cliente]`, que completa los links en el JSON.
+Ver [herramientas/formularios/LEEME.md](herramientas/formularios/LEEME.md) para instalarlo.
 
 Las fotos se comprimen solas en el build (máx. 1600 px de ancho), se pueden subir tal cual vienen.
 
@@ -60,7 +67,7 @@ como opcionales no aparecen si no están en el JSON.
 | `portada.colorTexto` / `colorFecha` | no | Para ajustar contraste sobre el fondo |
 | `musica` | no | `"cancion.mp3"`. Clásico pregunta "¿Ingresar con música?"; Moderno muestra un botón flotante; Sobre la arranca al abrir el sobre |
 | `frase` | no | `{ "texto": "...", "aclaracion": "texto chico opcional" }` |
-| `marcoContador` | no | Imagen alrededor de la cuenta regresiva (por defecto, el hexágono con hojas) |
+| `marcoContador` | no | Clásico: imagen alrededor de la cuenta regresiva (por defecto, el hexágono con hojas) o `"simple"` para un círculo del color de detalle |
 | `ceremonia` | no | `{ "lugar", "direccion", "hora": "19:00", "mapa": "link de Google Maps" }` |
 | `fiesta` | sí | `{ "lugar", "direccion", "desde", "hasta", "mapa" }` (`desde`/`hasta` o `hora`) |
 | `fotos` | no | `["foto1.jpg", ...]`. Clásico: la 1.ª después de la fiesta, la 2.ª después del dress code, el resto antes del regalo. Moderno: collage. Sobre: polaroids |

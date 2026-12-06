@@ -11,6 +11,14 @@ const MODELOS = { clasico: { Pagina: Clasico }, moderno: { Pagina: Moderno }, so
 
 const cfg = JSON.parse(document.getElementById('config').textContent)
 
+// Solo en demos ("demo": true): la landing puede cambiar el título desde el link,
+// p. ej. /evento-clasico/?titulo=Bautismo%20de%20Benja&sub=Te%20invitamos%20al
+if (cfg.demo) {
+  const params = new URLSearchParams(window.location.search)
+  if (params.get('titulo')) cfg.nombres = [params.get('titulo')]
+  if (params.get('sub')) cfg.portada = { ...cfg.portada, subtitulo: params.get('sub') }
+}
+
 // Colores del JSON → variables CSS que usa Tailwind (ver tailwind.config.js).
 const c = cfg.colores
 const variables = {

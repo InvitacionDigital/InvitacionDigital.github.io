@@ -5,9 +5,10 @@
   ],
   "fecha": "2027-08-14T21:00:00-03:00",
   "portada": {
-    "tipo": "foto",
-    "foto": "portada.jpg",
-    "subtitulo": "Te invitamos a"
+    "tipo": "diseno",
+    "fondo": "fondo.jpg",
+    "subtitulo": "Te invitamos a",
+    "colorFecha": "#6b5d4f"
   },
   "frase": {
     "texto": "Cumpleaños, aniversarios, egresos, bautismos, baby showers… Esta invitación se adapta a lo que quieras celebrar.",
@@ -42,13 +43,16 @@
   },
   "modelo": "clasico",
   "colores": {
-    "primario": "#2f3e6b",
-    "claro": "#8ea0cf",
-    "detalle": "#d4a017",
-    "pie": "#1d2747"
+    "primario": "#7a2331",
+    "oscuro": "#5a1823",
+    "claro": "#c98b93",
+    "detalle": "#c9a227",
+    "pie": "#3d1118"
   },
   "fotos": [
     "foto1.jpg",
     "foto2.jpg"
-  ]
+  ],
+  "demo": true,
+  "marcoContador": "simple"
 }

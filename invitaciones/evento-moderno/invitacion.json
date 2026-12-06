@@ -42,9 +42,9 @@
   },
   "modelo": "moderno",
   "colores": {
-    "primario": "#1f2937",
-    "claro": "#cbd5e1",
-    "pie": "#111827"
+    "primario": "#4a3b2a",
+    "claro": "#d9c7a7",
+    "pie": "#2e2418"
   },
   "fotos": [
     "foto1.jpg",
@@ -53,5 +53,6 @@
     "foto4.jpg",
     "foto5.jpg",
     "foto6.jpg"
-  ]
+  ],
+  "demo": true
 }

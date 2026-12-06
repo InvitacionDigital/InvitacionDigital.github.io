@@ -275,6 +275,46 @@ function Paso({ n, titulo, texto }) {
   )
 }
 
+// Pie: logo y descripción a la izquierda, columnas de links a la derecha.
+function Pie() {
+  const titulo = 'font-inter text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white/45 mb-6'
+  const link = 'font-inter text-sm font-medium text-white/90 hover:text-[#e0b9a6] transition-colors'
+  return (
+    <footer className="bg-[#352d29] text-white px-6 pt-16 md:pt-20 pb-8">
+      <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr] gap-x-6 gap-y-12 md:gap-10">
+        <div className="col-span-2 md:col-span-1">
+          <img src="/logo.png" alt="Invitaciones Digitales" loading="lazy" className="h-24 md:h-28 w-auto brightness-125" />
+          <p className="font-inter text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-[#c9a593] mt-4">Invitaciones Digitales</p>
+          <p className="font-inter text-[0.95rem] leading-relaxed text-white/70 mt-5 max-w-sm">
+            Invitaciones personalizadas para casamientos, 15 años y cualquier celebración. Con tus fotos, tus colores y confirmación de asistencia.
+          </p>
+          <a href={linkWhatsApp()} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="inline-flex mt-6 w-9 h-9 rounded-full bg-[#25d366] text-white items-center justify-center hover:scale-105 transition-transform">
+            <IconoWhatsApp className="w-5 h-5" />
+          </a>
+        </div>
+        <nav>
+          <p className={titulo}>Navegación</p>
+          <ul className="space-y-4">
+            {MENU.map(([href, texto]) => <li key={href}><a href={href} className={link}>{texto}</a></li>)}
+          </ul>
+        </nav>
+        <nav>
+          <p className={titulo}>Eventos</p>
+          <ul className="space-y-4">
+            {CATEGORIAS.filter((c) => ['boda', 'xv', 'cumple', 'bautismo', 'evento'].includes(c.id)).map((c) => (
+              <li key={c.id}><a href="#modelos" className={link}>{c.nombre}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <div className="max-w-6xl mx-auto mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row gap-2 justify-between font-inter text-xs text-white/45">
+        <p>© {new Date().getFullYear()} Invitaciones Digitales</p>
+        <p>Hecho con cariño en Argentina</p>
+      </div>
+    </footer>
+  )
+}
+
 export default function Landing() {
   return (
     <div className="bg-white font-jost" style={{ color: TINTA }}>
@@ -357,12 +397,7 @@ export default function Landing() {
         </Aparecer>
       </section>
 
-      <footer className="py-12 text-center border-t border-[#2f2925]/10 bg-[#fdfaf7]">
-        <img src="/logo.png" alt="Invitaciones Digitales" loading="lazy" className="h-20 md:h-24 w-auto mx-auto mb-5" />
-        <p className="font-inter text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#8a7a6a]">
-          © {new Date().getFullYear()} Invitaciones Digitales
-        </p>
-      </footer>
+      <Pie />
     </div>
   )
 }

@@ -83,10 +83,10 @@ const MENU = [['#modelos', 'Modelos'], ['#como-funciona', 'Cómo funciona'], ['#
 
 function Encabezado() {
   return (
-    <header className="absolute top-0 inset-x-0 z-20">
-      <div className="max-w-6xl mx-auto px-6 py-5 md:py-7 grid grid-cols-[auto_1fr_auto] items-center gap-6">
+    <header className="sticky top-0 z-30 bg-[#fdfaf7]/95 backdrop-blur border-t-4 border-t-[#b0745f] border-b border-b-[#2f2925]/10 shadow-[0_6px_24px_-18px_rgba(47,41,37,0.5)]">
+      <div className="max-w-6xl mx-auto px-6 py-3 md:py-4 grid grid-cols-[auto_1fr_auto] items-center gap-6">
         <a href="/" aria-label="Invitaciones Digitales" className="text-[#b0745f]">
-          <Logo className="w-16 md:w-[104px]" />
+          <Logo className="w-14 md:w-[84px]" />
         </a>
         <nav className="hidden md:flex justify-center gap-9">
           {MENU.map(([href, texto]) => (
@@ -165,7 +165,7 @@ function MensajeWhatsApp({ chico = false }) {
 
 function Portada() {
   return (
-    <section className="relative overflow-hidden bg-[#f6ebe1] px-6 pt-28 pb-12 md:pt-40 md:pb-20">
+    <section className="relative overflow-hidden bg-[#f6ebe1] px-6 pt-10 pb-12 md:pt-16 md:pb-20">
       <div className="absolute -top-40 -right-32 w-[520px] h-[520px] rounded-full bg-[#ecc9b6] blur-3xl opacity-50" />
       <div className="absolute -bottom-40 -left-40 w-[420px] h-[420px] rounded-full bg-[#fbf6f1] blur-3xl" />
       <div className="relative max-w-6xl mx-auto grid md:grid-cols-[1fr_1.15fr] gap-8 md:gap-6 items-center">
@@ -214,7 +214,7 @@ function Modelos() {
   const [categoria, setCategoria] = useState(CATEGORIAS[0])
   const [verMas, setVerMas] = useState(false)
   return (
-    <section id="modelos" className="px-6 py-20 md:py-24 bg-[#f6f2ec] scroll-mt-4">
+    <section id="modelos" className="px-6 py-20 md:py-24 bg-[#f6f2ec] scroll-mt-20 md:scroll-mt-24">
       <Aparecer className="text-center max-w-2xl mx-auto mb-8">
         <Eyebrow>Elegí tu estilo</Eyebrow>
         <h2 className="font-play text-4xl md:text-5xl mb-4">Tres modelos, <em>cualquier evento</em></h2>
@@ -300,7 +300,7 @@ export default function Landing() {
       <Modelos />
       <ComoLlega />
 
-      <section id="como-funciona" className="px-6 py-20 md:py-24 scroll-mt-4">
+      <section id="como-funciona" className="px-6 py-20 md:py-24 scroll-mt-20 md:scroll-mt-24">
         <Aparecer className="text-center mb-14">
           <Eyebrow>Simple y rápido</Eyebrow>
           <h2 className="font-play text-4xl md:text-5xl">¿Cómo <em>funciona</em>?</h2>
@@ -312,7 +312,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section id="incluye" className="px-6 py-20 md:py-24 bg-[#2f2925] text-white scroll-mt-4">
+      <section id="incluye" className="px-6 py-20 md:py-24 bg-[#2f2925] text-white scroll-mt-20 md:scroll-mt-24">
         <Aparecer className="text-center mb-14">
           <Eyebrow claro>Todo en un solo lugar</Eyebrow>
           <h2 className="font-play text-4xl md:text-5xl">Qué <em>incluye</em></h2>
@@ -347,7 +347,7 @@ export default function Landing() {
         </section>
       )}
 
-      <section id="preguntas" className="px-6 py-20 md:py-24 max-w-3xl mx-auto scroll-mt-4">
+      <section id="preguntas" className="px-6 py-20 md:py-24 max-w-3xl mx-auto scroll-mt-20 md:scroll-mt-24">
         <Aparecer className="text-center mb-12">
           <h2 className="font-play text-4xl md:text-5xl">Preguntas <em>frecuentes</em></h2>
         </Aparecer>

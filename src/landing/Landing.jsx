@@ -64,27 +64,14 @@ const BotonModelos = ({ className = '' }) => (
   <a href="#modelos" className={`${BOTON} ${BOTON_PRINCIPAL} ${className}`}>Ver modelos</a>
 )
 
-// Isotipo: sobre en línea con adornos simétricos.
-const Logo = ({ className = '' }) => (
-  <svg viewBox="0 0 64 64" className={className} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="9" y="17" width="46" height="31" rx="4" />
-    <path d="M15 22.5 32 35l17-12.5" />
-    <path d="M15 43l9-7M49 43l-9-7" strokeWidth="2" />
-    <g fill="currentColor" stroke="none">
-      <circle cx="32" cy="55" r="1.7" /><circle cx="32" cy="60" r="1" />
-      <circle cx="3.5" cy="32.5" r="1.3" /><circle cx="60.5" cy="32.5" r="1.3" /><circle cx="32" cy="10.5" r="1.3" />
-    </g>
-  </svg>
-)
-
 const MENU = [['#modelos', 'Modelos'], ['#como-funciona', 'Cómo funciona'], ['#incluye', 'Qué incluye'], ['#preguntas', 'Preguntas']]
 
 function Encabezado() {
   return (
     <header className="sticky top-0 z-30 bg-[#fdfaf7]/95 backdrop-blur border-t-4 border-t-[#b0745f] border-b border-b-[#2f2925]/10 shadow-[0_6px_24px_-18px_rgba(47,41,37,0.5)]">
       <div className="max-w-6xl mx-auto px-6 py-2 md:py-3 grid grid-cols-[auto_1fr_auto] items-center gap-6">
-        <a href="/" aria-label="Invitaciones Digitales" className="text-[#a8806c]">
-          <Logo className="w-14 md:w-[92px]" />
+        <a href="/" aria-label="Invitaciones Digitales">
+          <img src="/logo.png" alt="Invitaciones Digitales" className="h-11 md:h-[64px] w-auto" />
         </a>
         <nav className="hidden md:flex justify-center gap-8">
           {MENU.map(([href, texto]) => (
@@ -370,8 +357,11 @@ export default function Landing() {
         </Aparecer>
       </section>
 
-      <footer className="py-8 text-center text-xs text-[#8a7a6a]">
-        © {new Date().getFullYear()} Invitaciones Digitales
+      <footer className="py-12 text-center border-t border-[#2f2925]/10 bg-[#fdfaf7]">
+        <img src="/logo.png" alt="Invitaciones Digitales" loading="lazy" className="h-20 md:h-24 w-auto mx-auto mb-5" />
+        <p className="font-inter text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#8a7a6a]">
+          © {new Date().getFullYear()} Invitaciones Digitales
+        </p>
       </footer>
     </div>
   )

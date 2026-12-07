@@ -218,8 +218,8 @@ export default function invitaciones() {
       }
       fs.rmSync(plantillaPath)
 
-      // Landing de cada vendedor (/v/<número>/) y 404.html con la landing: así también funciona
-      // el link de un vendedor que todavía no está en vendedores.json (aunque sin vista previa).
+      // Landing de cada vendedor (/v/<número>/) y 404.html con la landing: un /v/<número>/ que no
+      // está en vendedores.json cae en el 404 y la landing lo redirige al link principal.
       const landing = fs.readFileSync(path.join(salida, 'index.html'), 'utf8')
       fs.writeFileSync(path.join(salida, '404.html'), landing)
       const vendedores = JSON.parse(fs.readFileSync(path.join(RAIZ, 'vendedores.json'), 'utf8'))

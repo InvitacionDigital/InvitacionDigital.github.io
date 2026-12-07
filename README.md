@@ -45,8 +45,8 @@ si la visita abre una demo o vuelve más tarde a la landing, el contacto sigue s
 Las invitaciones de clientes no cambian: usan el `vendedor` de su propio JSON.
 
 Para dar de alta un vendedor, sumar su número (solo dígitos, con código de área y sin 0 ni 15)
-a `vendedores.json` y hacer push: así su link tiene vista previa en WhatsApp. Un número que todavía
-no está en la lista también funciona, pero sin vista previa.
+a `vendedores.json` y hacer push. Un `/v/<número>/` que no está en la lista redirige al link
+principal (`/v/1130954373/`, el número por defecto de `src/comun/contacto.js`).
 
 ## Comandos
 

@@ -347,7 +347,8 @@ function ComoLlega() {
           </p>
           <p className="text-[#5d5248]">Lo podés mandar por mensaje, a grupos, o compartirlo en Instagram y Facebook.</p>
         </Aparecer>
-        <Aparecer>
+        {/* min-w-0: sin esto la celda del grid se estira al ancho de todos los links juntos y la página desborda en el celular */}
+        <Aparecer className="min-w-0">
           <CarruselLinks />
         </Aparecer>
       </div>

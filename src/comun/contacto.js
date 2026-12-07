@@ -1,4 +1,6 @@
-import VENDEDORES from '../../vendedores.json'
+// Números de vendedores.json, que el plugin (plugin/invitaciones.js) inyecta en el build.
+/* global __VENDEDORES__ */
+const VENDEDORES = __VENDEDORES__
 
 // WhatsApp del vendedor: aparece en el pie de cada invitación ("¿Querés la tuya?") y en la landing.
 // Cada invitación puede traer el suyo en "vendedor" (el de quien la vendió); si no, va este.

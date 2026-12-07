@@ -22,6 +22,16 @@ const TIPOS = {
   '.gif': 'image/gif', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4',
 }
 
+// vendedores.json: { "<número>": "<nombre>" }. El nombre es solo para llevar registro: no se
+// publica en ningún lado (a la página llegan solo los números, vía __VENDEDORES__).
+function leerVendedores() {
+  const vendedores = Object.keys(JSON.parse(fs.readFileSync(path.join(RAIZ, 'vendedores.json'), 'utf8')))
+  for (const numero of vendedores) {
+    if (!/^\d{8,15}$/.test(numero)) throw new Error(`vendedores.json: "${numero}" no es un número válido (solo dígitos, p. ej. "1130954373")`)
+  }
+  return vendedores
+}
+
 export function listarSlugs() {
   if (!fs.existsSync(DIR)) return []
   return fs.readdirSync(DIR, { withFileTypes: true })
@@ -164,6 +174,9 @@ export default function invitaciones() {
   let salida = 'dist'
   return {
     name: 'invitaciones',
+    config() {
+      return { define: { __VENDEDORES__: JSON.stringify(leerVendedores()) } }
+    },
 
     configResolved(config) {
       salida = path.resolve(config.root, config.build.outDir)
@@ -222,9 +235,7 @@ export default function invitaciones() {
       // está en vendedores.json cae en el 404 y la landing lo redirige al link principal.
       const landing = fs.readFileSync(path.join(salida, 'index.html'), 'utf8')
       fs.writeFileSync(path.join(salida, '404.html'), landing)
-      const vendedores = JSON.parse(fs.readFileSync(path.join(RAIZ, 'vendedores.json'), 'utf8'))
-      for (const numero of vendedores) {
-        if (!/^\d{8,15}$/.test(numero)) throw new Error(`vendedores.json: "${numero}" no es un número válido (solo dígitos, p. ej. "1130954373")`)
+      for (const numero of leerVendedores()) {
         const dir = path.join(salida, 'v', numero)
         fs.mkdirSync(dir, { recursive: true })
         fs.writeFileSync(path.join(dir, 'index.html'), landing.replace(/(property="og:url" content=")[^"]*/, `$1${SITIO}/v/${numero}/`))

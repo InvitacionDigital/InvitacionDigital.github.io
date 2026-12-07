@@ -45,6 +45,9 @@
     "tipo": "foto",
     "foto": "portada.jpg"
   },
+  "compartir": {
+    "titulo": "Mis 15 - Cata ✨"
+  },
   "fotos": [
     "foto1.jpg",
     "foto2.jpg",

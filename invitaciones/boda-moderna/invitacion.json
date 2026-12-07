@@ -55,6 +55,9 @@
     "tipo": "foto",
     "foto": "portada.jpg"
   },
+  "compartir": {
+    "titulo": "Boda de Sofi y Martín 🤍"
+  },
   "fotos": [
     "foto1.jpg",
     "foto2.jpg",

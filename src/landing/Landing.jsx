@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Aparecer from '../comun/Aparecer'
 import { linkWhatsApp, vendedorDeLaVisita } from '../comun/contacto'
 import * as I from '../comun/Iconos'
@@ -139,25 +139,105 @@ function Captura({ src, alt, className = '' }) {
   )
 }
 
+// Links de ejemplo para el carrusel de "Así les llega". La imagen es la og.jpg que el build genera
+// para cada demo (scripts/og.mjs) y el título es su compartir.titulo, así coincide con lo que muestra
+// WhatsApp. El mensaje imita lo que escribe quien la manda.
+const DEMOS = import.meta.glob('../../invitaciones/{boda,xv}-*/invitacion.json', { eager: true, import: 'default' })
+const tituloDe = (slug) => DEMOS[`../../invitaciones/${slug}/invitacion.json`]?.compartir?.titulo
+const LINKS = [
+  { slug: 'boda-clasica', modelo: 'Clásico', evento: 'Casamiento', mensaje: '¡Hola! Les mandamos la invitación a nuestro casamiento 💍', link: 'sofiymartin', hora: '19:42' },
+  { slug: 'xv-moderno', modelo: 'Moderno', evento: '15 años', mensaje: '¡Hola! Te paso la invitación a mis 15, no podés faltar 🎉', link: 'mis15cata', hora: '21:05' },
+  { slug: 'boda-sobre', modelo: 'Sobre', evento: 'Casamiento', mensaje: 'Les llegó un sobre 💌 Ábranlo para ver todos los detalles', link: 'sofiymartin', hora: '10:18' },
+  { slug: 'xv-clasico', modelo: 'Clásico', evento: '15 años', mensaje: '¡Holaa! Acá está la invitación a mi fiesta de 15 💃', link: 'mis15cata', hora: '18:30' },
+  { slug: 'boda-moderna', modelo: 'Moderno', evento: 'Casamiento', mensaje: 'Les compartimos la invitación a nuestro casamiento. ¡Confirmen asistencia! 🥂', link: 'sofiymartin', hora: '20:11' },
+  { slug: 'xv-sobre', modelo: 'Sobre', evento: '15 años', mensaje: 'Te mandé algo especial 💌 Tocá el link para abrirlo', link: 'mis15cata', hora: '12:47' },
+]
+
 // Vista previa de un link en WhatsApp, como la ven los invitados.
-function MensajeWhatsApp({ chico = false }) {
+function MensajeWhatsApp({ ejemplo, perezosa }) {
   return (
-    <div className={`bg-[#d9fdd3] rounded-2xl rounded-tr-sm shadow-lg overflow-hidden text-left ${chico ? 'w-56 p-1' : 'w-full max-w-sm p-1.5'}`}>
+    <div className="w-full max-w-sm bg-[#d9fdd3] rounded-2xl rounded-tr-sm shadow-lg overflow-hidden text-left p-1.5">
       <div className="bg-[#cdeec6] rounded-xl overflow-hidden">
-        <img src="/boda-clasica/og.jpg" alt="Vista previa del link" className="w-full aspect-[1200/630] object-cover" />
-        <div className={chico ? 'px-2 py-1.5' : 'px-3 py-2'}>
-          <p className={`font-semibold text-[#111b21] leading-snug ${chico ? 'text-[10px]' : 'text-sm'}`}>Estás invitado/a a la boda de Sofi y Martín 🥳🎉</p>
-          {!chico && <p className="text-xs text-[#54656f] mt-0.5">Entrá para ver la invitación y confirmar asistencia</p>}
-          <p className={`text-[#54656f] mt-0.5 ${chico ? 'text-[9px]' : 'text-xs'}`}>invitaciondigital.github.io</p>
+        <img
+          src={`/${ejemplo.slug}/og.jpg`}
+          alt={`Vista previa del link del modelo ${ejemplo.modelo}`}
+          loading={perezosa ? 'lazy' : undefined}
+          className="w-full aspect-[1200/630] object-cover bg-[#e7e0d6]"
+        />
+        <div className="px-3 py-2">
+          <p className="font-semibold text-sm text-[#111b21] leading-snug">{tituloDe(ejemplo.slug)}</p>
+          <p className="text-xs text-[#54656f] mt-0.5">Entrá para ver la invitación y confirmar asistencia</p>
+          <p className="text-xs text-[#54656f] mt-0.5">invitaciondigital.github.io</p>
         </div>
       </div>
-      {!chico && (
-        <p className="px-2 pt-2 pb-1 text-sm text-[#111b21]">
-          ¡Hola! Les mandamos la invitación a nuestro casamiento 💍
-          <span className="block text-[#027eb5] break-all">invitaciondigital.github.io/sofiymartin</span>
-          <span className="block text-right text-[10px] text-[#667781] -mt-1">19:42 ✓✓</span>
-        </p>
-      )}
+      <p className="px-2 pt-2 pb-1 text-sm text-[#111b21]">
+        {ejemplo.mensaje}
+        <span className="block text-[#027eb5] break-all">invitaciondigital.github.io/{ejemplo.link}</span>
+        <span className="block text-right text-[10px] text-[#667781] -mt-1">{ejemplo.hora} ✓✓</span>
+      </p>
+    </div>
+  )
+}
+
+// Carrusel de links: avanza solo, se puede deslizar con el dedo o pasar con las flechas.
+// Se frena mientras el mouse está encima o después de que la persona lo toca.
+function CarruselLinks() {
+  const ref = useRef(null)
+  const [actual, setActual] = useState(0)
+  const [pausado, setPausado] = useState(false)
+
+  const irA = (i) => {
+    const el = ref.current
+    if (el) el.scrollTo({ left: ((i + LINKS.length) % LINKS.length) * el.clientWidth, behavior: 'smooth' })
+  }
+
+  useEffect(() => {
+    if (pausado) return
+    const id = setInterval(() => irA(actual + 1), 4500)
+    return () => clearInterval(id)
+  }, [actual, pausado])
+
+  const alDeslizar = () => {
+    const el = ref.current
+    if (el) setActual(Math.round(el.scrollLeft / el.clientWidth))
+  }
+
+  const flecha = 'w-10 h-10 rounded-full bg-white text-[#2f2925] shadow-md flex items-center justify-center hover:bg-[#f1d6c7] transition-colors'
+  const ejemplo = LINKS[actual]
+
+  return (
+    <div onMouseEnter={() => setPausado(true)} onMouseLeave={() => setPausado(false)} onTouchStart={() => setPausado(true)}>
+      <div
+        className="rounded-3xl py-6 md:py-8 bg-[#efeae2] shadow-inner"
+        style={{ backgroundImage: 'radial-gradient(#e2dccf 1px, transparent 1px)', backgroundSize: '14px 14px' }}
+      >
+        <div ref={ref} onScroll={alDeslizar} className="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {LINKS.map((e, i) => (
+            <div key={e.slug} className="w-full shrink-0 snap-center flex justify-end items-start px-6 md:px-8">
+              <MensajeWhatsApp ejemplo={e} perezosa={i > 0} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="flex items-center justify-between gap-4 mt-5">
+        <button type="button" aria-label="Link anterior" onClick={() => { setPausado(true); irA(actual - 1) }} className={flecha}>‹</button>
+        <div className="text-center">
+          <p className="font-play text-lg leading-tight">Modelo {ejemplo.modelo}</p>
+          <p className="font-inter text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#a26a55] mt-1">{ejemplo.evento}</p>
+          <div className="flex justify-center gap-2 mt-3">
+            {LINKS.map((e, i) => (
+              <button
+                key={e.slug}
+                type="button"
+                aria-label={`Ver link ${i + 1}`}
+                onClick={() => { setPausado(true); irA(i) }}
+                className={`h-2 rounded-full transition-all ${i === actual ? 'w-6 bg-[#b0745f]' : 'w-2 bg-[#d9c4b8] hover:bg-[#c9a593]'}`}
+              />
+            ))}
+          </div>
+        </div>
+        <button type="button" aria-label="Link siguiente" onClick={() => { setPausado(true); irA(actual + 1) }} className={flecha}>›</button>
+      </div>
     </div>
   )
 }
@@ -263,16 +343,12 @@ function ComoLlega() {
           <Eyebrow>Así les llega</Eyebrow>
           <h2 className="font-play text-4xl md:text-5xl mb-5">Un link que <em>destaca</em></h2>
           <p className="text-[#5d5248] mb-4">
-            Pegás tu link en WhatsApp y aparece una tarjeta con los nombres, la fecha y el diseño de tu invitación.
+            Pegás tu link en WhatsApp y aparece una tarjeta con los nombres, la fecha y el diseño de tu invitación. Cada modelo tiene la suya.
           </p>
           <p className="text-[#5d5248]">Lo podés mandar por mensaje, a grupos, o compartirlo en Instagram y Facebook.</p>
         </Aparecer>
         <Aparecer>
-          <div className="rounded-3xl p-6 md:p-8 bg-[#efeae2] shadow-inner" style={{ backgroundImage: 'radial-gradient(#e2dccf 1px, transparent 1px)', backgroundSize: '14px 14px' }}>
-            <div className="flex justify-end">
-              <MensajeWhatsApp />
-            </div>
-          </div>
+          <CarruselLinks />
         </Aparecer>
       </div>
     </section>

@@ -1,10 +1,11 @@
 import React from 'react'
-import { fechaCorta } from './fecha'
-import { encabezado, nombresJuntos } from './textos'
+import { fechaCorta, fechaLarga } from './fecha'
+import { esBoda, encabezado, nombresJuntos } from './textos'
 
 // Vista de 1200x630 que se abre con /<slug>/#og. El build la captura con Chrome
 // para generar og.jpg, la imagen que muestra WhatsApp al pegar el link.
-// Es un diseño horizontal propio (no la portada vertical achicada) para que ocupe toda la vista previa.
+// Es un diseño horizontal propio (no la portada vertical achicada) para que ocupe toda la vista previa,
+// con el estilo de la portada de cada modelo.
 const ANCHO = 1200, ALTO = 630
 
 const textos = (cfg) => ({ arriba: encabezado(cfg), nombre: nombresJuntos(cfg) })
@@ -50,18 +51,100 @@ function ConDiseno({ cfg }) {
   )
 }
 
-// Portada con foto: la foto a la izquierda y los textos sobre el color de la invitación.
-function ConFoto({ cfg }) {
+// Tamaño de letra para que la línea más larga entre en "ancho" px. "proporcion" es el ancho
+// promedio de una letra respecto de su tamaño en esa tipografía.
+const tamanioPara = (lineas, ancho, proporcion, maximo) =>
+  Math.min(maximo, ...lineas.map((l) => ancho / (proporcion * l.length)))
+
+const Foto = ({ cfg, className = '' }) => (
+  <img src={cfg.portada.foto} alt="" className={`absolute inset-0 w-full h-full object-cover object-[center_25%] ${className}`} />
+)
+
+// Clásico con foto: la foto de fondo y los textos en una tarjeta clara con marco dorado,
+// como la versión de diseño.
+function ClasicoConFoto({ cfg }) {
   return (
-    <div className="flex" style={{ width: ANCHO, height: ALTO }}>
-      <div className="h-full w-[520px] shrink-0 bg-cover bg-[center_20%]" style={{ backgroundImage: `url("${cfg.portada.foto}")` }} />
-      <div className="flex-1 bg-primary flex items-center justify-center px-8">
-        <Textos cfg={cfg} color="#ffffff" colorFecha="rgba(255,255,255,0.9)" ancho={600} />
+    <div className="relative overflow-hidden" style={{ width: ANCHO, height: ALTO }}>
+      <Foto cfg={cfg} />
+      <div className="absolute inset-0 bg-black/25" />
+      <div className="absolute border-[3px] border-golden" style={{ inset: '36px 44px' }} />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="relative px-16 py-10 rounded-2xl bg-white/85 backdrop-blur-sm shadow-2xl">
+          <div className="absolute inset-3 rounded-xl border border-golden/60" />
+          <Textos cfg={cfg} color="var(--c-primario)" colorFecha="#4b5563" ancho={760} />
+        </div>
       </div>
     </div>
   )
 }
 
+// Moderno: la foto a sangre, oscurecida hacia la derecha, y los textos blancos alineados a la izquierda
+// con la misma tipografía de la portada (Playfair en cursiva).
+function ModernoConFoto({ cfg }) {
+  const [a, b] = cfg.nombres
+  const lineas = esBoda(cfg) ? [a, `& ${b}`] : [a]
+  const tamanio = tamanioPara(lineas, 500, 0.52, 124)
+  return (
+    <div className="relative overflow-hidden text-white" style={{ width: ANCHO, height: ALTO }}>
+      <Foto cfg={cfg} className="!w-[62%]" />
+      <div className="absolute inset-y-0 right-0 w-[38%] bg-[var(--c-pie)]" />
+      <div className="absolute inset-y-0 left-[36%] w-[26%]" style={{ background: 'linear-gradient(90deg, transparent, var(--c-pie) 90%)' }} />
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(0,0,0,0.05), transparent 40%)' }} />
+      <div className="absolute border border-white/40" style={{ inset: 28 }} />
+      <div className="absolute inset-y-0 right-0 w-[600px] flex flex-col justify-center pl-4 pr-16">
+        <p className="font-jost text-[24px] uppercase tracking-[0.4em] opacity-90 mb-6">{encabezado(cfg)}</p>
+        <h1 className="font-play italic leading-[1.02] whitespace-nowrap" style={{ fontSize: tamanio }}>
+          {esBoda(cfg) ? <>{a}<br /><span className="not-italic font-corm">&amp;</span> {b}</> : a}
+        </h1>
+        <div className="mt-8 flex items-center gap-5">
+          <span className="h-px w-16 bg-white/70" />
+          <p className="font-jost tracking-[0.35em] text-[28px]">{fechaCorta(cfg.fecha)}</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// Sobre: papel claro, la foto en un arco con un filete del color de detalle, los nombres en letra
+// caligráfica y el sello de cera con las iniciales, como el sobre de la invitación.
+function SobreConFoto({ cfg }) {
+  const nombre = nombresJuntos(cfg, '&')
+  const tamanio = tamanioPara([nombre], 600, 0.42, 132)
+  const iniciales = cfg.nombres.map((n) => n[0]).join(esBoda(cfg) ? '&' : '')
+  return (
+    <div
+      className="relative overflow-hidden text-primary"
+      style={{ width: ANCHO, height: ALTO, background: 'radial-gradient(circle at 70% 40%, #fbf8f3, color-mix(in srgb, var(--c-claro) 45%, #fbf8f3))' }}
+    >
+      <div className="absolute border border-golden/50" style={{ inset: 24 }} />
+      <div className="absolute left-[92px] top-[58px] w-[360px] h-[540px]">
+        <div className="absolute -inset-[14px] rounded-t-full border border-golden/70" />
+        <div className="absolute inset-0 rounded-t-full overflow-hidden shadow-xl">
+          <Foto cfg={cfg} />
+        </div>
+        <div className="absolute -right-12 bottom-14 w-[104px] h-[104px] rounded-full bg-golden text-white shadow-[0_6px_14px_rgba(0,0,0,0.35),inset_0_-4px_8px_rgba(0,0,0,0.25),inset_0_4px_8px_rgba(255,255,255,0.3)] flex items-center justify-center font-vibes tracking-tight" style={{ fontSize: iniciales.length > 2 ? 30 : 42 }}>
+          <span className="absolute inset-[8px] rounded-full border border-white/40" />
+          {iniciales}
+        </div>
+      </div>
+      <div className="absolute inset-y-0 right-[60px] w-[620px] flex flex-col items-center justify-center text-center">
+        <p className="font-corm uppercase tracking-[0.45em] text-[26px]">{encabezado(cfg)}</p>
+        <h1 className="font-vibes leading-[1.15] whitespace-nowrap mt-4" style={{ fontSize: tamanio }}>{nombre}</h1>
+        <div className="flex items-center gap-4 my-6 text-golden">
+          <span className="h-px w-24 bg-current" />
+          <span className="w-2.5 h-2.5 rotate-45 bg-current" />
+          <span className="h-px w-24 bg-current" />
+        </div>
+        <p className="font-corm italic text-[38px] first-letter:uppercase">{fechaLarga(cfg.fecha, true)}</p>
+      </div>
+    </div>
+  )
+}
+
+const CON_FOTO = { clasico: ClasicoConFoto, moderno: ModernoConFoto, sobre: SobreConFoto }
+
 export default function TarjetaCompartir({ cfg }) {
-  return cfg.portada.tipo === 'foto' ? <ConFoto cfg={cfg} /> : <ConDiseno cfg={cfg} />
+  if (cfg.portada.tipo !== 'foto') return <ConDiseno cfg={cfg} />
+  const Tarjeta = CON_FOTO[cfg.modelo] || ClasicoConFoto
+  return <Tarjeta cfg={cfg} />
 }

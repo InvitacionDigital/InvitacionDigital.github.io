@@ -70,7 +70,7 @@ const MENU = [['#modelos', 'Modelos'], ['#como-funciona', 'Cómo funciona'], ['#
 
 function Encabezado() {
   return (
-    <header className="sticky top-0 z-30 bg-[#fdfaf7]/95 backdrop-blur border-t-4 border-t-[#b0745f] border-b border-b-[#2f2925]/10 shadow-[0_6px_24px_-18px_rgba(47,41,37,0.5)]">
+    <header className="sticky top-0 z-30 bg-[#fdfaf7]/95 backdrop-blur border-b border-b-[#2f2925]/10 shadow-[0_6px_24px_-18px_rgba(47,41,37,0.5)]">
       <div className="max-w-6xl mx-auto px-6 py-2 md:py-3 grid grid-cols-[auto_1fr_auto] items-center gap-6">
         <a href="/" aria-label="Invitaciones Digitales">
           <img src="/logo.png" alt="Invitaciones Digitales" className="h-11 md:h-[64px] w-auto" />

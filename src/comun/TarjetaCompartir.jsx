@@ -42,11 +42,47 @@ function ConDiseno({ cfg }) {
       <div className="absolute top-0 inset-x-0" style={{ ...mitad, backgroundPosition: 'top center', maskImage: desvanecer('bottom') }} />
       <div className="absolute bottom-0 inset-x-0" style={{ ...mitad, backgroundPosition: 'bottom center', maskImage: desvanecer('top') }} />
       {cfg.portada.marco && <div className="absolute border-[4px] border-golden opacity-75" style={{ inset: '50px 60px' }} />}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="px-16 py-6 rounded-3xl bg-white/70 backdrop-blur-[2px]">
-          <Textos cfg={cfg} color={color} colorFecha={colorFecha} ancho={900} />
+      {esBoda(cfg) ? (
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="px-16 py-6 rounded-3xl bg-white/70 backdrop-blur-[2px]">
+            <Textos cfg={cfg} color={color} colorFecha={colorFecha} ancho={900} />
+          </div>
         </div>
+      ) : (
+        <>
+          {/* Sin caja: un halo blanco que se desvanece deja leer los textos sin tapar el fondo. */}
+          <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 36% 52% at center, rgba(255,255,255,0.95), rgba(255,255,255,0.75) 50%, transparent)' }} />
+          <TextosCumple cfg={cfg} color={color} colorFecha={colorFecha} />
+        </>
+      )}
+    </div>
+  )
+}
+
+// XV, cumple y eventos con diseño: como la portada del modelo clásico, fecha arriba entre líneas,
+// el nombre grande con "XV" (o portada.numero) de fondo y el subtítulo abajo.
+function TextosCumple({ cfg, color, colorFecha }) {
+  const evento = cfg.tipo === 'evento'
+  const fondo = cfg.portada.numero || (cfg.tipo === 'xv' ? 'XV' : '')
+  const nombre = cfg.nombres[0]
+  const tamanio = Math.min(150, 700 / (0.45 * nombre.length))
+  const subtitulo = <p className="relative font-dance text-[44px] leading-none" style={{ color }}>{encabezado(cfg)}</p>
+  return (
+    <div className="absolute inset-0 flex flex-col items-center justify-center">
+      <div className="flex items-center gap-4 font-pop text-[30px]" style={{ color: colorFecha }}>
+        <span className="border-b-2 w-28" style={{ borderColor: colorFecha }} />
+        {fechaCorta(cfg.fecha)}
+        <span className="border-b-2 w-28" style={{ borderColor: colorFecha }} />
       </div>
+      <div className="relative flex flex-col items-center my-6">
+        {fondo && (
+          <p className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-dance text-secondary opacity-40 leading-none text-[300px]">{fondo}</p>
+        )}
+        {evento && subtitulo}
+        <h1 className="relative font-dance font-semibold leading-tight whitespace-nowrap" style={{ color, fontSize: tamanio }}>{nombre}</h1>
+        {!evento && subtitulo}
+      </div>
+      <span className="border-b-2 w-72" style={{ borderColor: colorFecha }} />
     </div>
   )
 }

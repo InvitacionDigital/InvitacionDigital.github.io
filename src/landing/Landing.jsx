@@ -213,7 +213,7 @@ function CarruselLinks() {
       >
         <div ref={ref} onScroll={alDeslizar} className="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {LINKS.map((e, i) => (
-            <div key={e.slug} className="w-full shrink-0 snap-center flex justify-end items-start px-6 md:px-8">
+            <div key={e.slug} className="w-full shrink-0 snap-center flex justify-center items-start px-6 md:px-8">
               <MensajeWhatsApp ejemplo={e} perezosa={i > 0} />
             </div>
           ))}
@@ -341,7 +341,7 @@ function ComoLlega() {
       <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
         <Aparecer className="text-center md:text-left">
           <Eyebrow>Así les llega</Eyebrow>
-          <h2 className="font-play text-4xl md:text-5xl mb-5">Un link que <em>destaca</em></h2>
+          <h2 className="font-play text-4xl md:text-5xl mb-5">Un link que <em className="text-[#b0745f]">destaca</em></h2>
           <p className="text-[#5d5248] mb-4">
             Pegás tu link en WhatsApp y aparece una tarjeta con los nombres, la fecha y el diseño de tu invitación. Cada modelo tiene la suya.
           </p>

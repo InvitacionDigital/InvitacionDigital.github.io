@@ -22,8 +22,7 @@ const TIPOS = {
   '.gif': 'image/gif', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4',
 }
 
-// vendedores.json: { "<número>": "<nombre>" }. El nombre es solo para llevar registro: no se
-// publica en ningún lado (a la página llegan solo los números, vía __VENDEDORES__).
+// vendedores.json: { "<número>": "<nombre>" }. El nombre es solo para llevar registro.
 function leerVendedores() {
   const vendedores = Object.keys(JSON.parse(fs.readFileSync(path.join(RAIZ, 'vendedores.json'), 'utf8')))
   for (const numero of vendedores) {
@@ -174,9 +173,6 @@ export default function invitaciones() {
   let salida = 'dist'
   return {
     name: 'invitaciones',
-    config() {
-      return { define: { __VENDEDORES__: JSON.stringify(leerVendedores()) } }
-    },
 
     configResolved(config) {
       salida = path.resolve(config.root, config.build.outDir)

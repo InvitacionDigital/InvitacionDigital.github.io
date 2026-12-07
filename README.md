@@ -46,7 +46,7 @@ Las invitaciones de clientes no cambian: usan el `vendedor` de su propio JSON.
 
 Para dar de alta un vendedor, sumar su número (solo dígitos, con código de área y sin 0 ni 15)
 y su nombre a `vendedores.json` (`"1130954373": "Alen"`) y hacer push. El nombre es solo para
-llevar registro: no aparece en el sitio. Un `/v/<número>/` que no está en la lista redirige al link
+llevar registro. Un `/v/<número>/` que no está en la lista redirige al link
 principal (`/v/1130954373/`, el número por defecto de `src/comun/contacto.js`).
 
 ## Comandos

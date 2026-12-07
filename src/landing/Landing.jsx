@@ -261,7 +261,7 @@ function ComoLlega() {
       <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
         <Aparecer className="text-center md:text-left">
           <Eyebrow>Así les llega</Eyebrow>
-          <h2 className="font-play text-4xl md:text-5xl mb-5">Un link que <em>se ve hermoso</em></h2>
+          <h2 className="font-play text-4xl md:text-5xl mb-5">Un link que <em>destaca</em></h2>
           <p className="text-[#5d5248] mb-4">
             Pegás tu link en WhatsApp y aparece una tarjeta con los nombres, la fecha y el diseño de tu invitación.
           </p>

@@ -33,20 +33,27 @@ Por ejemplo: Elegante, Elegante sport, Informal. Si querés, una aclaración (co
 *8. Regalos* (opcional)
 Titular, banco, CBU y/o alias. Si va a haber cofre o urna, también.
 
-*9. Fotos*
-• Una para la portada
+*9. Portada*
+Es lo primero que se ve al abrir la invitación. Puede ser:
+• Una foto tuya o de ustedes de fondo, o
+• Un diseño (flores, acuarela, ilustración, etc.). Si te gusta alguno, mandame la imagen o el link. Podés buscar ideas en Pinterest: https://ar.pinterest.com/search/pins/?q=fondo%20invitacion
+
+*10. Fotos*
 • Entre 2 y 6 para la invitación
 • Si querés carrusel, hasta 10 más
 Mandalas *como documento* 📎 así no pierden calidad.
 
-*10. Música* (opcional)
+*11. Música* (opcional)
 El tema que querés que suene de fondo (link de YouTube o Spotify)
 
-*11. Colores y estilo*
+*12. Colores y estilo*
 Los colores de la fiesta, o una imagen de Pinterest que te guste de inspiración
 
-*12. Frase o aclaraciones* (opcional)
+*13. Frase o aclaraciones* (opcional)
 Una frase de bienvenida, o avisos como "evento solo para adultos". Si no, elegimos una nosotros.
+
+*14. Algo especial* (opcional)
+Si te gustaría sumar algo distinto o personalizar algún detalle, contame. Por ejemplo: un detalle en el diseño, un texto o dedicatoria, una sección extra (su historia, el cronograma de la noche, alojamiento para los que viajan) o lo que se te ocurra. Lo vemos juntos.
 
 Todo lo que pongas se va a ver en la invitación, que es accesible para quien tenga el link. Cualquier duda me preguntás 😊
 ```
@@ -67,7 +74,7 @@ Revisala con tiempo y avisame si querés cambiar algo. Cuando esté todo bien, y
 ## Uso interno: de la respuesta a la invitación publicada
 
 1. Pegarle a Claude la respuesta del cliente y guardar las fotos en `invitaciones/<slug>/` (slug corto y sin espacios, p. ej. `sofiymartin`).
-2. Claude arma `invitaciones/<slug>/invitacion.json` siguiendo la tabla de campos del README. El modelo y los colores salen de los puntos 1 y 11; si mandaron Pinterest, se eligen colores que combinen.
+2. Claude arma `invitaciones/<slug>/invitacion.json` siguiendo la tabla de campos del README. El modelo y los colores salen de los puntos 1 y 12, y la portada del 9 (foto o diseño); si mandaron Pinterest, se eligen colores que combinen.
 3. `npm run formularios -- <slug> [mail del cliente]`: crea el formulario de confirmación (y el de canciones si dijo que sí), comparte la planilla y escribe los links en el JSON.
 4. Música: guardar el mp3 en la carpeta y agregar `"musica": "cancion.mp3"`.
 5. `npm run dev` para revisarla en `http://localhost:5173/<slug>/`, después commit y push: se publica sola en `https://invitaciondigital.github.io/<slug>/`.

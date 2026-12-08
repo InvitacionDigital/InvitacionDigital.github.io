@@ -33,6 +33,16 @@ export const Calendario = (p) => (
 export const Corazon = (p) => (
   <svg {...base} {...p}><path d="M24 40S7 30 7 18a9 9 0 0117-4 9 9 0 0117 4c0 12-17 22-17 22z" /></svg>
 )
+// Escudo con tilde (servicio online y mantenido).
+export const Escudo = (p) => (
+  <svg {...base} {...p}><path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z" /><path d="M17 24l5 5 9-10" /></svg>
+)
+export const Rayo = (p) => (
+  <svg {...base} {...p}><path d="M27 4L11 27h12l-2 17 16-23H25z" /></svg>
+)
+export const Lapiz = (p) => (
+  <svg {...base} {...p}><path d="M31 8l9 9-22 22H9v-9zM26 13l9 9M9 43h30" /></svg>
+)
 
 // Adorno para separar secciones (modelo Sobre).
 export const Separador = ({ className = '' }) => (

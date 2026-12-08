@@ -23,15 +23,19 @@ const CATEGORIAS_VISIBLES_EN_CELULAR = 3
 const [BODA, XV] = CATEGORIAS
 
 const INCLUYE = [
+  [I.Corazon, '100% personalizable', 'Adaptada a tus gustos y necesidades: diseño, fotos, colores, textos y secciones.'],
   [I.Calendario, 'Confirmación de asistencia', 'Tus invitados completan un formulario y vos ves todas las respuestas en una planilla.'],
   [I.Ubicacion, 'Ubicación con un toque', 'Botón “Cómo llegar” que abre Google Maps.'],
   [I.Reloj, 'Cuenta regresiva', 'Los días, horas y minutos que faltan.'],
   [I.Nota, 'Música y playlist', 'Tu canción de fondo y sugerencias de temas.'],
   [I.Regalo, 'Datos para regalos', 'Alias y CBU con botón para copiar.'],
-  [I.Corazon, 'Tus fotos y colores', 'Textos, paleta, fotos y dress code a medida.'],
+  [I.Rayo, 'Lista en 3 días hábiles', 'Te la entregamos a los 3 días hábiles de recibir tus datos.'],
+  [I.Lapiz, 'Cambios y modificaciones', 'Pedinos los ajustes que necesites, antes y después de entregarla.'],
+  [I.Escudo, 'Online hasta después del evento', 'Nos ocupamos de publicarla y mantenerla hasta después del evento.'],
 ]
 
 const PREGUNTAS = [
+  ['¿Puedo personalizarla?', 'Sí, 100%. Elegís el modelo y a partir de ahí la adaptamos a tu gusto: la portada con tu foto o con un diseño que te guste, los colores, las fotos, los textos y las secciones. Si querés algo especial que no está en los ejemplos, contanos y lo vemos juntos.'],
   ['¿Cómo confirman la asistencia?', 'Desde la invitación tocan “Confirmar asistencia” y se abre un formulario de Google: nombre, si van, un contacto, restricciones alimentarias y un mensaje para ustedes. Cada respuesta queda registrada en una planilla de Google que compartimos con vos, así ves quién confirmó desde el celular o la compu (y la podés descargar como Excel).'],
   ['¿Y las canciones?', 'Si querés, sumamos un botón para que los invitados sugieran temas para la fiesta. Las sugerencias quedan en la misma planilla.'],
   ['¿Cómo la comparto?', 'Te damos un link propio para mandar por WhatsApp, Instagram o donde quieras. Al pegarlo se ve una tarjeta con los nombres y la fecha.'],
@@ -254,7 +258,7 @@ function Portada() {
             Tu invitación está <em className="text-[#b0745f] whitespace-nowrap">a un clic</em> de distancia.
           </h1>
           <p className="text-base md:text-lg text-[#5d5248] max-w-md mx-auto md:mx-0">
-            Invitaciones personalizadas para casamientos, 15 años, cumpleaños y cualquier celebración. Con tus fotos, tus colores y confirmación de asistencia.
+            Invitaciones 100% personalizables para casamientos, 15 años, cumpleaños y cualquier celebración. Con tus fotos, tus colores y confirmación de asistencia.
           </p>
           <div className="hidden md:flex gap-4 mt-10">
             <BotonModelos />
@@ -377,7 +381,7 @@ function Pie() {
           <img src="/logo.png" alt="Invitaciones Digitales" loading="lazy" className="h-24 md:h-28 w-auto brightness-125" />
           <p className="font-inter text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-[#c9a593] mt-4">Invitaciones Digitales</p>
           <p className="font-inter text-[0.95rem] leading-relaxed text-white/70 mt-5 max-w-sm">
-            Invitaciones personalizadas para casamientos, 15 años y cualquier celebración. Con tus fotos, tus colores y confirmación de asistencia.
+            Invitaciones 100% personalizables para casamientos, 15 años y cualquier celebración. Con tus fotos, tus colores y confirmación de asistencia.
           </p>
           <a href={linkWhatsApp(VENDEDOR)} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="inline-flex mt-6 w-9 h-9 rounded-full bg-[#25d366] text-white items-center justify-center hover:scale-105 transition-transform">
             <IconoWhatsApp className="w-5 h-5" />
@@ -433,8 +437,9 @@ export default function Landing() {
           <h2 className="font-play text-4xl md:text-5xl">Qué <em>incluye</em></h2>
         </Aparecer>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 md:gap-x-10 gap-y-10 max-w-5xl mx-auto">
-          {INCLUYE.map(([Icono, titulo, texto]) => (
-            <Aparecer key={titulo} className="text-center">
+          {INCLUYE.map(([Icono, titulo, texto], i) => (
+            // En el celular van de a dos: si sobra uno al final, ocupa toda la fila y queda centrado.
+            <Aparecer key={titulo} className={`text-center ${INCLUYE.length % 2 && i === INCLUYE.length - 1 ? 'col-span-2 md:col-span-1' : ''}`}>
               <span className="w-16 h-16 mx-auto mb-4 rounded-full bg-white/10 flex items-center justify-center">
                 <Icono className="w-8 h-8 text-[#f1d6c7]" />
               </span>
